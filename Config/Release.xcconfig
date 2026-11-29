@@ -1,0 +1,6 @@
+// App Store distribution signing.
+// 1. Replace YOUR_TEAM_ID with your Apple Developer team ID, or set the team in
+//    Xcode under target > Signing & Capabilities.
+// 2. Replace the bundle identifier in project.yml if you do not own the
+//    com.erichchampion.ansible-warp namespace.
+// DEVELOPMENT_TEAM = YOUR_TEAM_ID
