@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iPhone host-key trust and Secure Enclave key</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</helmet>
+<div style="width: 1776px; height: 1100px; box-sizing: border-box; padding: 40px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">First connect: trust the host key → Create a Secure Enclave key</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD S-4, C-1–C-3 · flow 6.1 · iOS 18 · 390 × 844 pt</p>
+</div>
+<div style="display: flex; gap: 40px">
+
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="{{t.phone}}">
+<div style="{{t.dim}}"></div>
+<div style="{{t.sheet}}">
+<span style="{{t.grabber}}"></span>
+<span style="{{t.shieldTile}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path><path d="M12 9v4M12 16h.01"></path></svg></span>
+<h2 style="{{t.title}}">First connection to prod-bastion</h2>
+<p style="{{t.body}}">Ansible Warp hasn't seen this server before. Check that the fingerprint matches the one your administrator gave you before you trust it.</p>
+<div style="{{t.card}}">
+<div style="{{t.kv}}"><span style="{{t.k}}">Host</span><span style="{{t.v}}">10.0.4.12 port 22</span></div>
+<div style="{{t.kv}}"><span style="{{t.k}}">Key type</span><span style="{{t.v}}">ED25519</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 14px"><span style="{{t.k}}">SHA-256 fingerprint</span><span style="{{t.fp}}">SHA256:k3Vq 8Tz1 Yp0c Qe7L wN2s hR5m xA9u dF4g Jb6o Ci0v</span></div>
+</div>
+<button type="button" style="{{t.primary}}">Trust and connect</button>
+<button type="button" style="{{t.secondary}}">Cancel</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">{{t.name}} · Trust on first use. Neutral shield, not a warning. The fingerprint is selectable and grouped in fours for reading aloud. There is no "don't ask again".</p>
+</div>
+</sc-for>
+
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="{{t.phone}}">
+<div style="height: 54px; {{t.barBg}}"></div>
+<div style="{{t.nav}}"><span style="{{t.navLink}}">Cancel</span><span style="{{t.navTitle}}">New key</span><span style="{{t.navDone}}">Create</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 32px 8px; text-align: center">
+<span style="{{t.keyTile}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3"></path></svg></span>
+<p style="{{t.body}}">Created in this iPhone's Secure Enclave. The private key never leaves the device and can't be exported or synced.</p>
+</div>
+<p style="{{t.section}}">Key</p>
+<div style="{{t.group}}">
+<label style="{{t.formRow}}"><span style="{{t.fLabel}}">Name</span><input type="text" value="iPhone 16 · ops" aria-label="Key name" style="{{t.fInput}}"></label>
+<div style="{{t.formRow}}"><span style="{{t.fLabel}}">Type</span><span style="{{t.fValue}}">ECDSA P-256 · Secure Enclave</span></div>
+<label style="{{t.formRowLast}}"><span style="{{t.fLabel}}">Require Face ID</span><span style="{{t.toggle}}"><span style="{{t.knob}}"></span></span></label>
+</div>
+<p style="{{t.foot}}">Face ID is asked only when a server requests this key. Re-enrolling Face ID invalidates the key.</p>
+<p style="{{t.section}}">After creating, install the public key</p>
+<div style="{{t.group}}">
+<div style="{{t.formRow}}"><span style="{{t.actLabel}}">Add to a host by signing in once with its password</span></div>
+<div style="{{t.formRow}}"><span style="{{t.actLabel}}">Copy public key</span></div>
+<div style="{{t.formRowLast}}"><span style="{{t.actLabel}}">Share public key…</span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">{{t.name}} · New key. Secure Enclave is the default and isn't buried under "Advanced". Importing an existing key is a separate entry in the Keys tab.</p>
+</div>
+</sc-for>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1776,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mono = "ui-monospace, 'SF Mono', Menlo, monospace";
+    var mk = function (name, c) {
+      var formRow = 'display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 16px; ';
+      return {
+        name: name,
+        phone: 'width: 390px; height: 844px; box-sizing: border-box; border-radius: 52px; overflow: hidden; display: flex; flex-direction: column; border: 10px solid #1D1D1F; background: ' + c.bg,
+        dim: 'height: 150px; background: ' + c.dim,
+        sheet: 'flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 20px 34px; border-radius: 14px 14px 0 0; background: ' + c.sheet,
+        grabber: 'width: 36px; height: 5px; border-radius: 3px; margin-bottom: 8px; background: ' + c.grab,
+        shieldTile: 'width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: ' + c.tint + '; color: ' + c.accentText,
+        title: 'margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; text-align: center; color: ' + c.text,
+        body: 'margin: 0; font-size: 15px; line-height: 20px; text-align: center; color: ' + c.sec,
+        card: 'align-self: stretch; border-radius: 12px; background: ' + c.surface,
+        kv: 'display: flex; justify-content: space-between; padding: 11px 14px; border-bottom: 0.5px solid ' + c.sep,
+        k: 'font-size: 13px; color: ' + c.sec,
+        v: 'font-size: 15px; color: ' + c.text,
+        fp: 'font-family: ' + mono + '; font-size: 14px; line-height: 21px; color: ' + c.text,
+        primary: 'align-self: stretch; min-height: 50px; margin-top: auto; border: 0; border-radius: 12px; font-size: 17px; font-weight: 600; background: ' + c.accent + '; color: ' + c.onAccent,
+        secondary: 'align-self: stretch; min-height: 44px; border: 0; background: transparent; font-size: 17px; color: ' + c.accentText,
+        barBg: 'background: ' + c.bg,
+        nav: 'display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 16px; background: ' + c.bg,
+        navLink: 'font-size: 17px; color: ' + c.accentText,
+        navTitle: 'font-size: 17px; font-weight: 600; color: ' + c.text,
+        navDone: 'font-size: 17px; font-weight: 600; color: ' + c.accentText,
+        keyTile: 'width: 64px; height: 64px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: ' + c.accent + '; color: ' + c.onAccent,
+        section: 'margin: 18px 32px 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; color: ' + c.sec,
+        group: 'margin: 0 16px; border-radius: 10px; overflow: hidden; background: ' + c.surface,
+        formRow: formRow + 'border-bottom: 0.5px solid ' + c.sep,
+        formRowLast: formRow,
+        fLabel: 'font-size: 17px; color: ' + c.text,
+        fInput: 'flex: 1; text-align: right; border: 0; background: transparent; font-size: 17px; outline: none; color: ' + c.sec,
+        fValue: 'font-size: 15px; color: ' + c.sec,
+        toggle: 'width: 51px; height: 31px; border-radius: 16px; padding: 2px; box-sizing: border-box; display: flex; justify-content: flex-end; background: ' + c.ok,
+        knob: 'width: 27px; height: 27px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.2)',
+        foot: 'margin: 6px 32px 0; font-size: 13px; line-height: 18px; color: ' + c.sec,
+        actLabel: 'font-size: 17px; color: ' + c.accentText
+      };
+    };
+    var themes = [
+      mk('Light', { bg: '#F2F2F7', surface: '#FFFFFF', sheet: '#F2F2F7', dim: '#8A8A8E', grab: '#C6C6C8', sep: '#C6C6C8', text: '#1D1D1F', sec: '#5E5E63', accent: '#007C89', accentText: '#006672', onAccent: '#FFFFFF', tint: '#DDF0F2', ok: '#34C759' }),
+      mk('Dark', { bg: '#000000', surface: '#2C2C2E', sheet: '#1C1C1E', dim: '#0A0A0A', grab: '#5A5A5E', sep: '#48484A', text: '#F5F5F7', sec: '#AEAEB2', accent: '#40C8E0', accentText: '#5AD4EA', onAccent: '#00262D', tint: '#0F3439', ok: '#30D158' })
+    ];
+    return { themes: themes };
+  }
+}
+</script>
+</body>
+</html>

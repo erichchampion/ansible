@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mac VNC session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</helmet>
+<div style="width: 2544px; height: 940px; box-sizing: border-box; padding: 36px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">VNC session window: Screen Sharing host, ARD login</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD V-2–V-7, X-1 · macOS 15 · each session opens in its own window</p>
+</div>
+<div style="display: flex; gap: 48px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 1200px">
+<div style="{{t.window}}">
+<div style="{{t.toolbar}}">
+<span style="display: flex; align-items: center; gap: 14px"><span style="display: flex; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span></span>
+<span style="display: flex; flex-direction: column"><span style="{{t.tbTitle}}">mom-imac.local</span><span style="{{t.tbSub}}">Apple Remote Desktop login · encrypted</span></span></span>
+<span style="display: flex; gap: 6px; align-items: center">
+<span style="{{t.seg}}"><span style="{{t.segOn}}">Fit</span><span style="{{t.segOff}}">Fill</span><span style="{{t.segOff}}">1:1</span></span>
+<button type="button" style="{{t.tbBtn}}">Clipboard: On</button>
+<button type="button" style="{{t.tbBtn}}">Send Keys ▾</button>
+<button type="button" style="{{t.tbBtn}}">Files</button>
+<button type="button" style="{{t.tbDanger}}">Disconnect</button>
+</span>
+</div>
+<div style="flex: 1; position: relative; overflow: hidden; background: #2E4A5A">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 22px; background: rgba(245,245,247,0.86); display: flex; align-items: center; gap: 18px; padding-left: 16px; font-size: 12px; color: #1D1D1F"><strong>Finder</strong><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span></div>
+<div style="position: absolute; left: 120px; top: 90px; width: 560px; height: 360px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 18px 40px rgba(0,0,0,0.4); overflow: hidden">
+<div style="height: 30px; background: #ECECEE; display: flex; align-items: center; gap: 7px; padding-left: 12px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #FF5F57"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #28C840"></span><span style="margin-left: 16px; font-size: 12px; font-weight: 600; color: #3A3A3C">Software Update</span></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 17px; font-weight: 600; color: #1D1D1F">An update is available for your Mac</span><span style="height: 9px; width: 80%; border-radius: 5px; background: #E5E5EA"></span><span style="height: 9px; width: 65%; border-radius: 5px; background: #E5E5EA"></span><span style="align-self: flex-end; margin-top: 150px; padding: 6px 16px; border-radius: 6px; background: #0A84FF; color: #FFFFFF; font-size: 13px">Restart Now</span></div>
+</div>
+<div style="position: absolute; left: 620px; top: 300px; width: 300px; height: 220px; border-radius: 10px; background: #F5F5F7; box-shadow: 0 18px 40px rgba(0,0,0,0.4)"></div>
+<svg style="position: absolute; left: 600px; top: 410px" width="20" height="26" viewBox="0 0 18 24" aria-hidden="true"><path d="M2 2v18l5-5 3.5 7 3-1.5-3.5-7H17z" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+<div style="position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); height: 54px; width: 420px; border-radius: 16px; background: rgba(245,245,247,0.5)"></div>
+</div>
+<div style="{{t.status}}"><span>RFB 3.8 · ARD (Mac/SRP) · Apple HEVC</span><span>2560 × 1440 · scaled 45%</span><span>60 fps · 18 ms</span></div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #515154">{{t.name}} · Toolbar and status follow the appearance; the remote desktop pixels never do. Send Keys holds Ctrl-Alt-Del and ⌘ mapping. Disconnect is the only destructive control.</p>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2544,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mk = function (name, c) {
+      return {
+        name: name,
+        window: 'height: 760px; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 0.5px ' + c.edge + ', 0 22px 50px rgba(0,0,0,0.28); background: ' + c.bar,
+        toolbar: 'display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 14px 0 16px; border-bottom: 0.5px solid ' + c.sep + '; background: ' + c.bar,
+        tbTitle: 'font-size: 15px; font-weight: 700; color: ' + c.text,
+        tbSub: 'font-size: 11px; color: ' + c.sec,
+        seg: 'display: flex; padding: 2px; margin-right: 6px; border-radius: 7px; background: ' + c.fill,
+        segOn: 'padding: 3px 12px; border-radius: 5px; font-size: 12px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.18); background: ' + c.btn + '; color: ' + c.text,
+        segOff: 'padding: 3px 12px; font-size: 12px; color: ' + c.text,
+        tbBtn: 'height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid ' + c.btnEdge + '; background: ' + c.btn + '; color: ' + c.text,
+        tbDanger: 'height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 0.5px solid ' + c.btnEdge + '; background: ' + c.btn + '; color: ' + c.danger,
+        status: 'display: flex; justify-content: space-between; height: 26px; align-items: center; padding: 0 14px; font-size: 11px; border-top: 0.5px solid ' + c.sep + '; background: ' + c.bar + '; color: ' + c.sec
+      };
+    };
+    var themes = [
+      mk('Light', { bar: '#F6F6F8', fill: '#E3E3E8', edge: '#B8B8BD', sep: '#D1D1D6', text: '#1D1D1F', sec: '#5E5E63', btn: '#FFFFFF', btnEdge: '#C6C6C8', danger: '#C9001A' }),
+      mk('Dark', { bar: '#2A2A2C', fill: '#3A3A3C', edge: '#000000', sep: '#3A3A3C', text: '#F5F5F7', sec: '#AEAEB2', btn: '#4A4A4E', btnEdge: '#5A5A5E', danger: '#FF6961' })
+    ];
+    return { themes: themes };
+  }
+}
+</script>
+</body>
+</html>

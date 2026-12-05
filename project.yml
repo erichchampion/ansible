@@ -21,6 +21,9 @@ settings:
     DEVELOPMENT_TEAM: KA5A6NN3PD
     MARKETING_VERSION: '1.0'
     CURRENT_PROJECT_VERSION: '1'
+    # Design tokens live as color sets in Sources/Resources/Assets.xcassets (docs/design/README.md).
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
   configs:
     Debug:
       CODE_SIGN_IDENTITY: '-'

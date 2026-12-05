@@ -17,6 +17,7 @@ Caveat: the name still contains **Ansible**, a Red Hat trademark, and an existin
 
 - [Product requirements (PRD)](docs/product/ansible-warp-prd.md): users, goals, prioritized requirements and release plan
 - [Architectural specification](docs/architecture/ansible-warp-spec.md): VNC, SSH and SFTP client design for iOS and macOS
+- [Design handoff](docs/design/README.md): iPhone and Mac screens in light and dark mode, color tokens, type and component rules
 
 ## Requirements
 
@@ -30,10 +31,12 @@ Caveat: the name still contains **Ansible**, a Red Hat trademark, and an existin
 | Path | Purpose |
 | --- | --- |
 | `project.yml` | XcodeGen spec with `Ansible Warp iOS` and `Ansible Warp macOS` targets sharing sources |
-| `Sources/` | SwiftUI app, `ContentView`, and the shared `Assets.xcassets` (icons for both platforms) |
+| `Sources/` | SwiftUI app, `ContentView`, and the shared `Assets.xcassets` (icons for both platforms, and the design's color tokens) |
 | `Config/` | Debug/Release xcconfigs and the macOS App Sandbox entitlement |
 | `Generated/` | Info.plists written by XcodeGen (regenerated on every `xcodegen generate`) |
 | `Scripts/generate_icons.py` | Regenerates the full AppIcon set |
+| `Scripts/design/` | Rebuilds the design handoff in `docs/design/` and the color tokens in the asset catalog |
+| `docs/` | Product requirements, architecture spec and design handoff |
 | `Ansible Warp.xcodeproj` | Generated Xcode project (do not edit by hand) |
 
 ## Generate and build

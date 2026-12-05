@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=2544">
+<title>Mac SFTP browser and transfers</title>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</head>
+<body>
+<div style="width: 2544px; height: 940px; box-sizing: border-box; padding: 36px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">SFTP browser with transfer queue and an inline conflict prompt</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD F-1–F-8 · macOS 15 · drag from Finder to upload</p>
+</div>
+<div style="display: flex; gap: 48px">
+
+<div style="display: flex; flex-direction: column; gap: 10px; width: 1200px">
+<div style="height: 760px; display: flex; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 0.5px #B8B8BD, 0 22px 50px rgba(0,0,0,0.28); background: #FFFFFF">
+<aside style="width: 220px; display: flex; flex-direction: column; border-right: 0.5px solid #D1D1D6; background: #F0F0F2">
+<div style="display: flex; gap: 8px; padding: 18px 16px 22px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span></div>
+<p style="margin: 14px 18px 4px; font-size: 11px; font-weight: 700; color: #5E5E63">Favorites</p>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; color: #1D1D1F">prod-bastion</div>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; background: #007C89; color: #FFFFFF">nas.home.arpa</div>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; color: #1D1D1F">mom-imac.local</div>
+<p style="margin: 14px 18px 4px; font-size: 11px; font-weight: 700; color: #5E5E63">nas.home.arpa</p>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; color: #1D1D1F">Terminal</div>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; font-weight: 600; background: #E3E3E8; color: #1D1D1F">Files</div>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; color: #1D1D1F">Desktop (VNC)</div>
+</aside>
+<main style="flex: 1; display: flex; flex-direction: column; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 14px 0 16px; border-bottom: 0.5px solid #D1D1D6; background: #F6F6F8">
+<span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 20px; letter-spacing: 6px; color: #5E5E63">‹ ›</span><span style="font-size: 13px; color: #5E5E63">/ srv / <strong style="color: #1D1D1F">media</strong></span></span>
+<span style="display: flex; gap: 6px"><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #C6C6C8; background: #FFFFFF; color: #1D1D1F">New Folder</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #C6C6C8; background: #FFFFFF; color: #1D1D1F">Upload…</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #C6C6C8; background: #FFFFFF; color: #1D1D1F">Open Terminal Here</button></span>
+</div>
+<div style="display: flex; gap: 12px; height: 28px; align-items: center; padding: 0 18px; font-size: 11px; font-weight: 600; border-bottom: 0.5px solid #D1D1D6; color: #5E5E63"><span style="flex: 1">Name</span><span style="width: 110px; text-align: right">Size</span><span style="width: 150px">Modified</span><span style="width: 110px">Permissions</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #1D1D1F; background: transparent"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: #007C89"></span>Movies</span><span style="width: 110px; text-align: right">—</span><span style="width: 150px">Dec 3, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">drwxr-xr-x</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #1D1D1F; background: #F5F5F7"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: #007C89"></span>Music</span><span style="width: 110px; text-align: right">—</span><span style="width: 150px">Nov 28, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">drwxr-xr-x</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #1D1D1F; background: transparent"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: #007C89"></span>Photos</span><span style="width: 110px; text-align: right">—</span><span style="width: 150px">Dec 4, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">drwxr-xr-x</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #FFFFFF; background: #007C89"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: transparent; border: 1.5px solid #5E5E63; box-sizing: border-box; height: 16px; width: 13px"></span>backup-2026-12.tar.zst</span><span style="width: 110px; text-align: right">3.2 GB</span><span style="width: 150px">Dec 1, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">-rw-r--r--</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #1D1D1F; background: transparent"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: transparent; border: 1.5px solid #5E5E63; box-sizing: border-box; height: 16px; width: 13px"></span>holiday-2026.mov</span><span style="width: 110px; text-align: right">uploading…</span><span style="width: 150px">Dec 5, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">-rw-r--r--</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #1D1D1F; background: #F5F5F7"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: transparent; border: 1.5px solid #5E5E63; box-sizing: border-box; height: 16px; width: 13px"></span>notes.md</span><span style="width: 110px; text-align: right">4 KB</span><span style="width: 150px">Dec 4, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">-rw-r--r--</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #1D1D1F; background: transparent"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: transparent; border: 1.5px solid #5E5E63; box-sizing: border-box; height: 16px; width: 13px"></span>photos-2026.zip</span><span style="width: 110px; text-align: right">2.1 GB</span><span style="width: 150px">Dec 2, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">-rw-r--r--</span></div>
+
+<div style="flex: 1"></div>
+<section style="display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 16px; border-top: 0.5px solid #D1D1D6; background: #F6F6F8" aria-label="Transfers">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 700; color: #1D1D1F">Transfers</span><span style="font-size: 12px; color: #5E5E63">3 files · 2 running · 1 needs a decision</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid #E8B866; background: #FFF4E0">
+<span style="font-size: 13px; color: #1D1D1F"><strong>photos-2026.zip</strong> already exists on nas.home.arpa (2.1 GB, Dec 2). Upload is 2.4 GB, Dec 5.</span>
+<span style="display: flex; gap: 6px; align-items: center"><label style="display: flex; align-items: center; gap: 4px; margin-right: 6px; font-size: 12px; color: #1D1D1F"><input type="checkbox"> Apply to all</label><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #C6C6C8; background: #FFFFFF; color: #1D1D1F">Skip</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #C6C6C8; background: #FFFFFF; color: #1D1D1F">Keep Both</button><button type="button" style="height: 28px; padding: 0 14px; border: 0; border-radius: 6px; font-size: 13px; font-weight: 600; background: #007C89; color: #FFFFFF">Replace</button></span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #1D1D1F"><span style="width: 260px">↑ holiday-2026.mov</span><span style="flex: 1; height: 5px; border-radius: 3px; background: #E3E3E8"><span style="display: block; width: 62%; height: 5px; border-radius: 3px; background: #007C89"></span></span><span style="width: 230px; text-align: right; font-size: 12px; color: #5E5E63">1.9 / 3.1 GB · 41 MB/s · 30 s</span></div>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #1D1D1F"><span style="width: 260px">↓ backup-2026-12.tar.zst</span><span style="flex: 1; height: 5px; border-radius: 3px; background: #E3E3E8"><span style="display: block; width: 44%; height: 5px; border-radius: 3px; background: #007C89"></span></span><span style="width: 230px; text-align: right; font-size: 12px; color: #5E5E63">Resumed at 1.4 GB · verifying size</span></div>
+</section>
+</main>
+</div>
+<p style="margin: 0; font-size: 13px; color: #515154">Light · Finder-style list with Unix permissions visible. The queue docks at the bottom. A conflict waits inline and never blocks other transfers with a modal.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; width: 1200px">
+<div style="height: 760px; display: flex; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 0.5px #000000, 0 22px 50px rgba(0,0,0,0.28); background: #1E1E20">
+<aside style="width: 220px; display: flex; flex-direction: column; border-right: 0.5px solid #3A3A3C; background: #262628">
+<div style="display: flex; gap: 8px; padding: 18px 16px 22px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span></div>
+<p style="margin: 14px 18px 4px; font-size: 11px; font-weight: 700; color: #AEAEB2">Favorites</p>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; color: #F5F5F7">prod-bastion</div>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; background: #0B6A76; color: #FFFFFF">nas.home.arpa</div>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; color: #F5F5F7">mom-imac.local</div>
+<p style="margin: 14px 18px 4px; font-size: 11px; font-weight: 700; color: #AEAEB2">nas.home.arpa</p>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; color: #F5F5F7">Terminal</div>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; font-weight: 600; background: #3A3A3C; color: #F5F5F7">Files</div>
+<div style="margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; color: #F5F5F7">Desktop (VNC)</div>
+</aside>
+<main style="flex: 1; display: flex; flex-direction: column; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 14px 0 16px; border-bottom: 0.5px solid #3A3A3C; background: #2A2A2C">
+<span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 20px; letter-spacing: 6px; color: #AEAEB2">‹ ›</span><span style="font-size: 13px; color: #AEAEB2">/ srv / <strong style="color: #F5F5F7">media</strong></span></span>
+<span style="display: flex; gap: 6px"><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #4A4A4E; background: #3A3A3C; color: #F5F5F7">New Folder</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #4A4A4E; background: #3A3A3C; color: #F5F5F7">Upload…</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #4A4A4E; background: #3A3A3C; color: #F5F5F7">Open Terminal Here</button></span>
+</div>
+<div style="display: flex; gap: 12px; height: 28px; align-items: center; padding: 0 18px; font-size: 11px; font-weight: 600; border-bottom: 0.5px solid #3A3A3C; color: #AEAEB2"><span style="flex: 1">Name</span><span style="width: 110px; text-align: right">Size</span><span style="width: 150px">Modified</span><span style="width: 110px">Permissions</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #F5F5F7; background: transparent"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: #40C8E0"></span>Movies</span><span style="width: 110px; text-align: right">—</span><span style="width: 150px">Dec 3, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">drwxr-xr-x</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #F5F5F7; background: #242426"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: #40C8E0"></span>Music</span><span style="width: 110px; text-align: right">—</span><span style="width: 150px">Nov 28, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">drwxr-xr-x</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #F5F5F7; background: transparent"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: #40C8E0"></span>Photos</span><span style="width: 110px; text-align: right">—</span><span style="width: 150px">Dec 4, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">drwxr-xr-x</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #FFFFFF; background: #0B6A76"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: transparent; border: 1.5px solid #AEAEB2; box-sizing: border-box; height: 16px; width: 13px"></span>backup-2026-12.tar.zst</span><span style="width: 110px; text-align: right">3.2 GB</span><span style="width: 150px">Dec 1, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">-rw-r--r--</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #F5F5F7; background: transparent"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: transparent; border: 1.5px solid #AEAEB2; box-sizing: border-box; height: 16px; width: 13px"></span>holiday-2026.mov</span><span style="width: 110px; text-align: right">uploading…</span><span style="width: 150px">Dec 5, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">-rw-r--r--</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #F5F5F7; background: #242426"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: transparent; border: 1.5px solid #AEAEB2; box-sizing: border-box; height: 16px; width: 13px"></span>notes.md</span><span style="width: 110px; text-align: right">4 KB</span><span style="width: 150px">Dec 4, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">-rw-r--r--</span></div>
+
+<div style="display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: #F5F5F7; background: transparent"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 13px; border-radius: 3px; flex: none; background: transparent; border: 1.5px solid #AEAEB2; box-sizing: border-box; height: 16px; width: 13px"></span>photos-2026.zip</span><span style="width: 110px; text-align: right">2.1 GB</span><span style="width: 150px">Dec 2, 2026</span><span style="width: 110px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px">-rw-r--r--</span></div>
+
+<div style="flex: 1"></div>
+<section style="display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 16px; border-top: 0.5px solid #3A3A3C; background: #2A2A2C" aria-label="Transfers">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 700; color: #F5F5F7">Transfers</span><span style="font-size: 12px; color: #AEAEB2">3 files · 2 running · 1 needs a decision</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid #7A5418; background: #3A2A10">
+<span style="font-size: 13px; color: #F5F5F7"><strong>photos-2026.zip</strong> already exists on nas.home.arpa (2.1 GB, Dec 2). Upload is 2.4 GB, Dec 5.</span>
+<span style="display: flex; gap: 6px; align-items: center"><label style="display: flex; align-items: center; gap: 4px; margin-right: 6px; font-size: 12px; color: #F5F5F7"><input type="checkbox"> Apply to all</label><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #4A4A4E; background: #3A3A3C; color: #F5F5F7">Skip</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid #4A4A4E; background: #3A3A3C; color: #F5F5F7">Keep Both</button><button type="button" style="height: 28px; padding: 0 14px; border: 0; border-radius: 6px; font-size: 13px; font-weight: 600; background: #40C8E0; color: #00262D">Replace</button></span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #F5F5F7"><span style="width: 260px">↑ holiday-2026.mov</span><span style="flex: 1; height: 5px; border-radius: 3px; background: #3A3A3C"><span style="display: block; width: 62%; height: 5px; border-radius: 3px; background: #40C8E0"></span></span><span style="width: 230px; text-align: right; font-size: 12px; color: #AEAEB2">1.9 / 3.1 GB · 41 MB/s · 30 s</span></div>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #F5F5F7"><span style="width: 260px">↓ backup-2026-12.tar.zst</span><span style="flex: 1; height: 5px; border-radius: 3px; background: #3A3A3C"><span style="display: block; width: 44%; height: 5px; border-radius: 3px; background: #40C8E0"></span></span><span style="width: 230px; text-align: right; font-size: 12px; color: #AEAEB2">Resumed at 1.4 GB · verifying size</span></div>
+</section>
+</main>
+</div>
+<p style="margin: 0; font-size: 13px; color: #515154">Dark · Finder-style list with Unix permissions visible. The queue docks at the bottom. A conflict waits inline and never blocks other transfers with a modal.</p>
+</div>
+
+</div>
+</div>
+</body>
+</html>

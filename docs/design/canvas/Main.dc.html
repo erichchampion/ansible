@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ansible Warp foundations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 72px 80px; background: #FFFFFF; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 56px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; border-bottom: 1px solid #D2D2D7; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #007C89">Design spec · v0.1 · iOS 18 / iPadOS 18 / macOS 15</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Ansible Warp</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #515154">Native Apple look built on SF Pro, SF Symbols and system materials, with one accent: Warp Teal. Every screen ships in light and dark mode. The terminal and the remote desktop run edge to edge; the app's own UI stays calm around them.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #515154; text-align: right">
+<span>Sources: PRD v0.1 · Architecture spec v0.2</span>
+<span>Implementation: SwiftUI, semantic colors via Asset Catalog</span>
+</div>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Native first</h2><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #515154">System controls, materials and SF Symbols. No custom chrome where Apple has a pattern.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Security you can see</h2><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #515154">Key type, trust state and connection status are always visible, in words as well as color.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Content is the hero</h2><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #515154">Terminal and desktop run edge to edge. Controls collapse into a toolbar or an accessory row.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Calm status</h2><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #515154">Reconnects and transfers report quietly inline. Alerts are reserved for decisions, such as host-key changes.</p></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Color tokens</h2>
+<p style="margin: 0; font-size: 15px; color: #515154; max-width: 900px">Semantic names map to Asset Catalog colors with Any / Dark appearances. Text pairs meet WCAG 4.5:1 on their surfaces. Status always pairs a color with a label and an SF Symbol, never color alone.</p>
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr) 260px 260px; border: 1px solid #D2D2D7; border-radius: 12px; overflow: hidden; font-size: 14px">
+<div style="padding: 12px 16px; background: #F5F5F7; font-weight: 600">Token</div>
+<div style="padding: 12px 16px; background: #F5F5F7; font-weight: 600">Role</div>
+<div style="padding: 12px 16px; background: #F5F5F7; font-weight: 600">Light</div>
+<div style="padding: 12px 16px; background: #F5F5F7; font-weight: 600">Dark</div>
+<sc-for list="{{tokens}}" as="t" hint-placeholder-count="12">
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">{{t.name}}</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">{{t.role}}</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="{{t.lightSw}}"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">{{t.light}}</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="{{t.darkSw}}"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">{{t.dark}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Type</h2>
+<p style="margin: 0; font-size: 15px; color: #515154">SwiftUI text styles only, so Dynamic Type scales everything outside the terminal. iOS sizes shown; macOS uses the same styles at its own defaults (Body 13).</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #E5E5EA">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 34px; font-weight: 700">Large Title</span><span style="font-size: 13px; color: #515154">.largeTitle · 34/41 Bold · screen titles</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 22px; font-weight: 700">Title 2</span><span style="font-size: 13px; color: #515154">.title2 · 22/28 Bold · sheets</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 17px; font-weight: 600">Headline</span><span style="font-size: 13px; color: #515154">.headline · 17/22 Semibold · host names</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 17px">Body</span><span style="font-size: 13px; color: #515154">.body · 17/22 · default</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 15px">Subheadline</span><span style="font-size: 13px; color: #515154">.subheadline · 15/20 · host detail</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 13px">Footnote</span><span style="font-size: 13px; color: #515154">.footnote · 13/18 · metadata</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 14px; font-family: ui-monospace, 'SF Mono', Menlo, monospace">user@prod-bastion:~$</span><span style="font-size: 13px; color: #515154">SF Mono 13 (Mac) / 12 (iPhone) · terminal, fingerprints</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Spacing, shape, icons</h2>
+<div style="display: flex; align-items: flex-end; gap: 16px; padding: 8px 0">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 4px; height: 4px; background: #007C89"></span><span style="font-size: 12px; color: #515154">4</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #007C89"></span><span style="font-size: 12px; color: #515154">8</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #007C89"></span><span style="font-size: 12px; color: #515154">12</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 16px; height: 16px; background: #007C89"></span><span style="font-size: 12px; color: #515154">16</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 20px; height: 20px; background: #007C89"></span><span style="font-size: 12px; color: #515154">20</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 24px; height: 24px; background: #007C89"></span><span style="font-size: 12px; color: #515154">24</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 32px; height: 32px; background: #007C89"></span><span style="font-size: 12px; color: #515154">32</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #515154">4-pt grid. Corner radii: 10 (cards and list insets on iPhone), 8 (Mac panels), 6 (Mac controls), continuous corners. Touch targets ≥ 44 pt; Mac hit areas ≥ 24 pt.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{icons}}" as="ic" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">{{ic.use}}</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">{{ic.sym}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Components</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<div style="{{th.panel}}">
+<p style="{{th.cap}}">{{th.name}}</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" style="{{th.btnPrimary}}">Connect</button>
+<button type="button" style="{{th.btnTinted}}">Browse files</button>
+<button type="button" style="{{th.btnDestructive}}">Disconnect</button>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="{{th.chip}}">SSH</span><span style="{{th.chip}}">SFTP</span><span style="{{th.chip}}">VNC</span>
+<span style="{{th.pillOk}}"><span style="{{th.dotOk}}"></span>Connected</span>
+<span style="{{th.pillWarn}}"><span style="{{th.dotWarn}}"></span>Reconnecting…</span>
+<span style="{{th.pillOff}}"><span style="{{th.dotOff}}"></span>Offline</span>
+</div>
+<div style="{{th.row}}">
+<span style="{{th.iconTile}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="{{th.rowTitle}}">prod-bastion</span><span style="{{th.rowSub}}">ops@10.0.4.12 · via jump host</span></span>
+<span style="{{th.keyBadge}}">Secure Enclave</span>
+</div>
+<div style="{{th.row}}">
+<span style="display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="{{th.rowTitle}}">backup-2026-12.tar.zst</span><span style="{{th.track}}"><span style="{{th.fill}}"></span></span><span style="{{th.rowSub}}">1.9 of 3.2 GB · 48 MB/s · about 30 s left</span></span>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var sw = function (c) { return 'width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: ' + c; };
+    var rows = [
+      ['accent', 'Warp Teal: tint, links, primary buttons', '#007C89', '#40C8E0'],
+      ['background', 'Grouped screen background', '#F2F2F7', '#000000'],
+      ['surface', 'Cards, rows, sidebar content', '#FFFFFF', '#1C1C1E'],
+      ['surfaceRaised', 'Toolbars, accessory row, sheets', '#F9F9FB', '#2C2C2E'],
+      ['separator', 'Hairlines between rows', '#D1D1D6', '#38383A'],
+      ['textPrimary', 'Primary text', '#1D1D1F', '#F5F5F7'],
+      ['textSecondary', 'Secondary text (passes 4.5:1)', '#5E5E63', '#AEAEB2'],
+      ['success', 'Connected, verified key', '#1E7B34', '#30D158'],
+      ['warning', 'Reconnecting, legacy algorithms', '#9A5B00', '#FFB340'],
+      ['danger', 'Host key changed, delete, disconnect', '#C9001A', '#FF6961'],
+      ['terminalBackground', 'Terminal canvas', '#FBFBFD', '#0E1116'],
+      ['terminalText', 'Terminal foreground', '#1D1D1F', '#E6EDF3']
+    ];
+    var tokens = rows.map(function (r) { return { name: r[0], role: r[1], light: r[2], dark: r[3], lightSw: sw(r[2]), darkSw: sw(r[3]) }; });
+    var icons = [
+      { use: 'Host', sym: 'server.rack' }, { use: 'Terminal', sym: 'terminal' },
+      { use: 'Files', sym: 'folder' }, { use: 'Desktop', sym: 'display' },
+      { use: 'Secure key', sym: 'key.viewfinder' }, { use: 'Trusted host', sym: 'checkmark.shield' },
+      { use: 'Key changed', sym: 'exclamationmark.shield' }, { use: 'Transfers', sym: 'arrow.up.arrow.down' }
+    ];
+    var mk = function (n, t) {
+      return {
+        name: n,
+        panel: 'display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px; background: ' + t.bg + '; border: 1px solid ' + t.sep,
+        cap: 'margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: ' + t.sec,
+        btnPrimary: 'min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: ' + t.accent + '; color: ' + t.onAccent,
+        btnTinted: 'min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: ' + t.tint + '; color: ' + t.accentText,
+        btnDestructive: 'min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: ' + t.dangerTint + '; color: ' + t.danger,
+        chip: 'padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; background: ' + t.surface2 + '; color: ' + t.text,
+        pillOk: 'display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: ' + t.surface + '; color: ' + t.text + '; border: 1px solid ' + t.sep,
+        pillWarn: 'display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: ' + t.surface + '; color: ' + t.text + '; border: 1px solid ' + t.sep,
+        pillOff: 'display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: ' + t.surface + '; color: ' + t.sec + '; border: 1px solid ' + t.sep,
+        dotOk: 'width: 8px; height: 8px; border-radius: 50%; background: ' + t.ok,
+        dotWarn: 'width: 8px; height: 8px; border-radius: 50%; background: ' + t.warn,
+        dotOff: 'width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid ' + t.sec,
+        row: 'display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: ' + t.surface,
+        iconTile: 'width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: ' + t.accentTile,
+        rowTitle: 'font-size: 17px; font-weight: 600; color: ' + t.text,
+        rowSub: 'font-size: 13px; color: ' + t.sec,
+        keyBadge: 'padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: ' + t.okTint + '; color: ' + t.okText,
+        track: 'display: block; height: 6px; border-radius: 3px; background: ' + t.surface2,
+        fill: 'display: block; width: 60%; height: 6px; border-radius: 3px; background: ' + t.accent
+      };
+    };
+    var themes = [
+      mk('Light', { bg: '#F2F2F7', surface: '#FFFFFF', surface2: '#E5E5EA', sep: '#D1D1D6', text: '#1D1D1F', sec: '#5E5E63', accent: '#007C89', accentText: '#006672', onAccent: '#FFFFFF', accentTile: '#007C89', tint: '#DDF0F2', danger: '#C9001A', dangerTint: '#FBE3E5', ok: '#1E7B34', okTint: '#DFF3E4', okText: '#16632A', warn: '#9A5B00' }),
+      mk('Dark', { bg: '#000000', surface: '#1C1C1E', surface2: '#3A3A3C', sep: '#38383A', text: '#F5F5F7', sec: '#AEAEB2', accent: '#40C8E0', accentText: '#5AD4EA', onAccent: '#00262D', accentTile: '#0B6A76', tint: '#0F3439', danger: '#FF6961', dangerTint: '#3B1416', ok: '#30D158', okTint: '#123A1E', okText: '#5BE37C', warn: '#FFB340' })
+    ];
+    return { tokens: tokens, icons: icons, themes: themes };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mac SFTP browser and transfers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</helmet>
+<div style="width: 2544px; height: 940px; box-sizing: border-box; padding: 36px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">SFTP browser with transfer queue and an inline conflict prompt</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD F-1–F-8 · macOS 15 · drag from Finder to upload</p>
+</div>
+<div style="display: flex; gap: 48px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 1200px">
+<div style="{{t.window}}">
+<aside style="{{t.sidebar}}">
+<div style="display: flex; gap: 8px; padding: 18px 16px 22px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span></div>
+<p style="{{t.sbHead}}">Favorites</p>
+<div style="{{t.sbRow}}">prod-bastion</div>
+<div style="{{t.sbSel}}">nas.home.arpa</div>
+<div style="{{t.sbRow}}">mom-imac.local</div>
+<p style="{{t.sbHead}}">nas.home.arpa</p>
+<div style="{{t.sbRow}}">Terminal</div>
+<div style="{{t.sbSelSoft}}">Files</div>
+<div style="{{t.sbRow}}">Desktop (VNC)</div>
+</aside>
+<main style="flex: 1; display: flex; flex-direction: column; min-width: 0">
+<div style="{{t.toolbar}}">
+<span style="display: flex; align-items: center; gap: 10px"><span style="{{t.navArrows}}">‹ ›</span><span style="{{t.crumb}}">/ srv / <strong style="{{t.crumbOn}}">media</strong></span></span>
+<span style="display: flex; gap: 6px"><button type="button" style="{{t.tbBtn}}">New Folder</button><button type="button" style="{{t.tbBtn}}">Upload…</button><button type="button" style="{{t.tbBtn}}">Open Terminal Here</button></span>
+</div>
+<div style="{{t.headRow}}"><span style="flex: 1">Name</span><span style="width: 110px; text-align: right">Size</span><span style="width: 150px">Modified</span><span style="width: 110px">Permissions</span></div>
+<sc-for list="{{t.files}}" as="f" hint-placeholder-count="7">
+<div style="{{f.row}}"><span style="flex: 1; display: flex; align-items: center; gap: 8px"><span style="{{f.icon}}"></span>{{f.name}}</span><span style="width: 110px; text-align: right">{{f.size}}</span><span style="width: 150px">{{f.date}}</span><span style="{{t.perm}}">{{f.perm}}</span></div>
+</sc-for>
+<div style="flex: 1"></div>
+<section style="{{t.queue}}" aria-label="Transfers">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="{{t.qTitle}}">Transfers</span><span style="{{t.qMeta}}">3 files · 2 running · 1 needs a decision</span></div>
+<div style="{{t.conflict}}">
+<span style="{{t.cText}}"><strong>photos-2026.zip</strong> already exists on nas.home.arpa (2.1 GB, Dec 2). Upload is 2.4 GB, Dec 5.</span>
+<span style="display: flex; gap: 6px; align-items: center"><label style="{{t.cCheck}}"><input type="checkbox"> Apply to all</label><button type="button" style="{{t.tbBtn}}">Skip</button><button type="button" style="{{t.tbBtn}}">Keep Both</button><button type="button" style="{{t.cPrimary}}">Replace</button></span>
+</div>
+<div style="{{t.qRow}}"><span style="width: 260px">↑ holiday-2026.mov</span><span style="{{t.track}}"><span style="{{t.fillA}}"></span></span><span style="{{t.qMeta2}}">1.9 / 3.1 GB · 41 MB/s · 30 s</span></div>
+<div style="{{t.qRow}}"><span style="width: 260px">↓ backup-2026-12.tar.zst</span><span style="{{t.track}}"><span style="{{t.fillB}}"></span></span><span style="{{t.qMeta2}}">Resumed at 1.4 GB · verifying size</span></div>
+</section>
+</main>
+</div>
+<p style="margin: 0; font-size: 13px; color: #515154">{{t.name}} · Finder-style list with Unix permissions visible. The queue docks at the bottom. A conflict waits inline and never blocks other transfers with a modal.</p>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2544,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mono = "ui-monospace, 'SF Mono', Menlo, monospace";
+    var mk = function (name, c) {
+      var sb = 'margin: 0 8px; padding: 0 10px; height: 28px; display: flex; align-items: center; border-radius: 6px; font-size: 13px; ';
+      var f = function (n, size, date, perm, dir, i) {
+        return { name: n, size: size, date: date, perm: perm,
+          icon: 'width: 16px; height: 13px; border-radius: 3px; flex: none; ' + (dir ? 'background: ' + c.accent : 'background: transparent; border: 1.5px solid ' + c.sec + '; box-sizing: border-box; height: 16px; width: 13px'),
+          row: 'display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 18px; font-size: 13px; color: ' + (i === 3 ? c.selText : c.text) + '; background: ' + (i === 3 ? c.sel : (i % 2 ? c.stripe : 'transparent')) };
+      };
+      return {
+        name: name,
+        window: 'height: 760px; display: flex; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 0.5px ' + c.edge + ', 0 22px 50px rgba(0,0,0,0.28); background: ' + c.surface,
+        sidebar: 'width: 220px; display: flex; flex-direction: column; border-right: 0.5px solid ' + c.sep + '; background: ' + c.sidebar,
+        sbHead: 'margin: 14px 18px 4px; font-size: 11px; font-weight: 700; color: ' + c.sec,
+        sbRow: sb + 'color: ' + c.text,
+        sbSel: sb + 'background: ' + c.sel + '; color: ' + c.selText,
+        sbSelSoft: sb + 'font-weight: 600; background: ' + c.fill + '; color: ' + c.text,
+        toolbar: 'display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 14px 0 16px; border-bottom: 0.5px solid ' + c.sep + '; background: ' + c.bar,
+        navArrows: 'font-size: 20px; letter-spacing: 6px; color: ' + c.sec,
+        crumb: 'font-size: 13px; color: ' + c.sec,
+        crumbOn: 'color: ' + c.text,
+        tbBtn: 'height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid ' + c.btnEdge + '; background: ' + c.btn + '; color: ' + c.text,
+        headRow: 'display: flex; gap: 12px; height: 28px; align-items: center; padding: 0 18px; font-size: 11px; font-weight: 600; border-bottom: 0.5px solid ' + c.sep + '; color: ' + c.sec,
+        perm: 'width: 110px; font-family: ' + mono + '; font-size: 12px',
+        files: [
+          f('Movies', '—', 'Dec 3, 2026', 'drwxr-xr-x', true, 0),
+          f('Music', '—', 'Nov 28, 2026', 'drwxr-xr-x', true, 1),
+          f('Photos', '—', 'Dec 4, 2026', 'drwxr-xr-x', true, 2),
+          f('backup-2026-12.tar.zst', '3.2 GB', 'Dec 1, 2026', '-rw-r--r--', false, 3),
+          f('holiday-2026.mov', 'uploading…', 'Dec 5, 2026', '-rw-r--r--', false, 4),
+          f('notes.md', '4 KB', 'Dec 4, 2026', '-rw-r--r--', false, 5),
+          f('photos-2026.zip', '2.1 GB', 'Dec 2, 2026', '-rw-r--r--', false, 6)
+        ],
+        queue: 'display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 16px; border-top: 0.5px solid ' + c.sep + '; background: ' + c.bar,
+        qTitle: 'font-size: 13px; font-weight: 700; color: ' + c.text,
+        qMeta: 'font-size: 12px; color: ' + c.sec,
+        conflict: 'display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid ' + c.warnEdge + '; background: ' + c.warnTint,
+        cText: 'font-size: 13px; color: ' + c.text,
+        cCheck: 'display: flex; align-items: center; gap: 4px; margin-right: 6px; font-size: 12px; color: ' + c.text,
+        cPrimary: 'height: 28px; padding: 0 14px; border: 0; border-radius: 6px; font-size: 13px; font-weight: 600; background: ' + c.accent + '; color: ' + c.onAccent,
+        qRow: 'display: flex; align-items: center; gap: 14px; font-size: 13px; color: ' + c.text,
+        track: 'flex: 1; height: 5px; border-radius: 3px; background: ' + c.fill,
+        fillA: 'display: block; width: 62%; height: 5px; border-radius: 3px; background: ' + c.accent,
+        fillB: 'display: block; width: 44%; height: 5px; border-radius: 3px; background: ' + c.accent,
+        qMeta2: 'width: 230px; text-align: right; font-size: 12px; color: ' + c.sec
+      };
+    };
+    var themes = [
+      mk('Light', { surface: '#FFFFFF', sidebar: '#F0F0F2', fill: '#E3E3E8', stripe: '#F5F5F7', sel: '#007C89', selText: '#FFFFFF', edge: '#B8B8BD', sep: '#D1D1D6', text: '#1D1D1F', sec: '#5E5E63', accent: '#007C89', onAccent: '#FFFFFF', bar: '#F6F6F8', btn: '#FFFFFF', btnEdge: '#C6C6C8', warnTint: '#FFF4E0', warnEdge: '#E8B866' }),
+      mk('Dark', { surface: '#1E1E20', sidebar: '#262628', fill: '#3A3A3C', stripe: '#242426', sel: '#0B6A76', selText: '#FFFFFF', edge: '#000000', sep: '#3A3A3C', text: '#F5F5F7', sec: '#AEAEB2', accent: '#40C8E0', onAccent: '#00262D', bar: '#2A2A2C', btn: '#3A3A3C', btnEdge: '#4A4A4E', warnTint: '#3A2A10', warnEdge: '#7A5418' })
+    ];
+    return { themes: themes };
+  }
+}
+</script>
+</body>
+</html>

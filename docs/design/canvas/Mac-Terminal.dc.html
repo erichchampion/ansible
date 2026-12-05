@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mac hosts and terminal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</helmet>
+<div style="width: 2544px; height: 940px; box-sizing: border-box; padding: 36px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">Main window: sidebar of hosts + tabbed terminal</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD S-1, S-2, S-5, S-6, X-1 · macOS 15 · 1200 × 760 pt window</p>
+</div>
+<div style="display: flex; gap: 48px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 1200px">
+<div style="{{t.window}}">
+<aside style="{{t.sidebar}}">
+<div style="display: flex; gap: 8px; padding: 18px 16px 22px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span></div>
+<label style="{{t.search}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" placeholder="Search or user@host" aria-label="Search hosts" style="{{t.searchInput}}"></label>
+<p style="{{t.sbHead}}">Favorites</p>
+<sc-for list="{{t.favs}}" as="h" hint-placeholder-count="3">
+<div style="{{h.row}}"><span style="{{h.dot}}"></span><span style="flex: 1">{{h.name}}</span><span style="{{h.tag}}">{{h.tag2}}</span></div>
+</sc-for>
+<p style="{{t.sbHead}}">Production</p>
+<sc-for list="{{t.prod}}" as="h" hint-placeholder-count="3">
+<div style="{{h.row}}"><span style="{{h.dot}}"></span><span style="flex: 1">{{h.name}}</span><span style="{{h.tag}}">{{h.tag2}}</span></div>
+</sc-for>
+<p style="{{t.sbHead}}">Home</p>
+<sc-for list="{{t.home}}" as="h" hint-placeholder-count="2">
+<div style="{{h.row}}"><span style="{{h.dot}}"></span><span style="flex: 1">{{h.name}}</span><span style="{{h.tag}}">{{h.tag2}}</span></div>
+</sc-for>
+<div style="flex: 1"></div>
+<div style="{{t.sbFoot}}"><span>+ New Host</span><span>Keys</span></div>
+</aside>
+<main style="flex: 1; display: flex; flex-direction: column; min-width: 0">
+<div style="{{t.toolbar}}">
+<span style="display: flex; flex-direction: column"><span style="{{t.tbTitle}}">prod-bastion</span><span style="{{t.tbSub}}">ops@10.0.4.12 · ED25519 host key verified</span></span>
+<span style="display: flex; gap: 6px; align-items: center">
+<span style="{{t.pill}}"><span style="{{t.dotOk}}"></span>Connected</span>
+<button type="button" style="{{t.tbBtn}}">Files</button>
+<button type="button" style="{{t.tbBtn}}">Forwards · 1</button>
+<button type="button" aria-label="Snippets" style="{{t.tbBtn}}">Snippets</button>
+</span>
+</div>
+<div style="{{t.tabs}}">
+<span style="{{t.tabOn}}">prod-bastion — tmux main</span><span style="{{t.tab}}">api-1</span><span style="{{t.tab}}">nas.home.arpa</span><span style="{{t.tabPlus}}">+</span>
+</div>
+<pre style="{{t.term}}"><span style="{{t.p}}">ops@prod-bastion</span>:<span style="{{t.b}}">~</span>$ ssh -J prod-bastion api-1   <span style="{{t.c}}"># or open from the sidebar; jump hosts are per profile</span>
+<span style="{{t.p}}">ops@prod-bastion</span>:<span style="{{t.b}}">~</span>$ systemctl status api
+<span style="{{t.g}}">●</span> api.service - API server
+     Loaded: loaded (/etc/systemd/system/api.service; enabled; preset: enabled)
+     Active: <span style="{{t.g}}">active (running)</span> since Fri 2026-12-04 21:14:03 UTC; 12h ago
+   Main PID: 1842 (api)
+      Tasks: 23 (limit: 9387)
+     Memory: 212.4M
+<span style="{{t.p}}">ops@prod-bastion</span>:<span style="{{t.b}}">~</span>$ ls -la /var/log/api
+total 48204
+drwxr-x---  2 api  adm      4096 Dec  5 08:00 <span style="{{t.b}}">.</span>
+drwxrwxr-x 14 root syslog   4096 Dec  1 00:00 <span style="{{t.b}}">..</span>
+-rw-r-----  1 api  adm  31457280 Dec  5 08:21 access.log
+-rw-r-----  1 api  adm  17825792 Dec  4 23:59 access.log.1
+<span style="{{t.p}}">ops@prod-bastion</span>:<span style="{{t.b}}">~</span>$ <span style="{{t.cursor}}"> </span></pre>
+<div style="{{t.status}}"><span>SSH-2.0 · curve25519-sha256 · aes256-gcm</span><span>Forward: localhost:8080 → api-1:80</span><span>120 × 32</span></div>
+</main>
+</div>
+<p style="margin: 0; font-size: 13px; color: #515154">{{t.name}} · Sidebar dots show live sessions. Native window tabs hold sessions. The status bar shows the negotiated algorithms, so legacy fallbacks are never silent.</p>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2544,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mono = "ui-monospace, 'SF Mono', Menlo, monospace";
+    var mk = function (name, c) {
+      var host = function (n, st, tag, sel) {
+        var dot = st === 'on' ? 'background: ' + c.ok : (st === 'warn' ? 'background: ' + c.warn : 'border: 1.5px solid ' + c.sec + '; box-sizing: border-box');
+        return { name: n, tag2: tag,
+          row: 'display: flex; align-items: center; gap: 8px; margin: 0 8px; padding: 0 10px; height: 28px; border-radius: 6px; font-size: 13px; ' + (sel ? 'background: ' + c.sel + '; color: ' + c.selText : 'color: ' + c.text),
+          dot: 'width: 8px; height: 8px; border-radius: 50%; flex: none; ' + dot,
+          tag: 'font-size: 10px; font-weight: 700; letter-spacing: 0.05em; ' + (sel ? 'color: ' + c.selText : 'color: ' + c.sec) };
+      };
+      return {
+        name: name,
+        window: 'height: 760px; display: flex; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 0.5px ' + c.edge + ', 0 22px 50px rgba(0,0,0,0.28); background: ' + c.surface,
+        sidebar: 'width: 240px; display: flex; flex-direction: column; border-right: 0.5px solid ' + c.sep + '; background: ' + c.sidebar,
+        search: 'display: flex; align-items: center; gap: 6px; margin: 0 12px 6px; height: 28px; padding: 0 8px; border-radius: 7px; background: ' + c.fill + '; color: ' + c.sec,
+        searchInput: 'flex: 1; min-width: 0; border: 0; background: transparent; font-size: 13px; outline: none; color: ' + c.text,
+        sbHead: 'margin: 14px 18px 4px; font-size: 11px; font-weight: 700; color: ' + c.sec,
+        favs: [host('prod-bastion', 'on', 'SSH', true), host('nas.home.arpa', 'warn', 'SFTP', false), host('mom-imac.local', 'off', 'VNC', false)],
+        prod: [host('api-1', 'on', 'SSH', false), host('api-2', 'off', 'SSH', false), host('db-primary', 'off', 'SSH', false)],
+        home: [host('pi-garage', 'off', 'SSH', false), host('studio-mac', 'off', 'VNC', false)],
+        sbFoot: 'display: flex; justify-content: space-between; padding: 12px 18px; font-size: 13px; border-top: 0.5px solid ' + c.sep + '; color: ' + c.accentText,
+        toolbar: 'display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 14px 0 18px; border-bottom: 0.5px solid ' + c.sep + '; background: ' + c.bar,
+        tbTitle: 'font-size: 15px; font-weight: 700; color: ' + c.text,
+        tbSub: 'font-size: 11px; color: ' + c.sec,
+        pill: 'display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; margin-right: 6px; border-radius: 999px; font-size: 12px; border: 0.5px solid ' + c.sep + '; color: ' + c.text,
+        dotOk: 'width: 7px; height: 7px; border-radius: 50%; background: ' + c.ok,
+        tbBtn: 'height: 28px; padding: 0 12px; border-radius: 6px; font-size: 13px; border: 0.5px solid ' + c.btnEdge + '; background: ' + c.btn + '; color: ' + c.text,
+        tabs: 'display: flex; gap: 1px; height: 30px; background: ' + c.tabBg + '; border-bottom: 0.5px solid ' + c.sep,
+        tabOn: 'flex: 1; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; background: ' + c.termBg + '; color: ' + c.text,
+        tab: 'flex: 1; display: flex; align-items: center; justify-content: center; font-size: 12px; color: ' + c.sec,
+        tabPlus: 'width: 30px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: ' + c.sec,
+        term: 'flex: 1; margin: 0; padding: 12px 16px; overflow: hidden; font-family: ' + mono + '; font-size: 13px; line-height: 19px; white-space: pre; background: ' + c.termBg + '; color: ' + c.termText,
+        p: 'color: ' + c.tg + '; font-weight: 600', b: 'color: ' + c.tb, g: 'color: ' + c.tg, c: 'color: ' + c.tc,
+        cursor: 'display: inline-block; width: 8px; height: 16px; vertical-align: text-bottom; background: ' + c.accent,
+        status: 'display: flex; justify-content: space-between; height: 26px; align-items: center; padding: 0 14px; font-size: 11px; border-top: 0.5px solid ' + c.sep + '; background: ' + c.bar + '; color: ' + c.sec,
+        accentText: c.accentText
+      };
+    };
+    var themes = [
+      mk('Light', { surface: '#FFFFFF', sidebar: '#F0F0F2', fill: '#E3E3E8', sel: '#007C89', selText: '#FFFFFF', edge: '#B8B8BD', sep: '#D1D1D6', text: '#1D1D1F', sec: '#5E5E63', ok: '#1E7B34', warn: '#9A5B00', accent: '#007C89', accentText: '#006672', bar: '#F6F6F8', btn: '#FFFFFF', btnEdge: '#C6C6C8', tabBg: '#E5E5EA', termBg: '#FBFBFD', termText: '#1D1D1F', tg: '#1E7B34', tb: '#0B5FD3', tc: '#6E6E73' }),
+      mk('Dark', { surface: '#1E1E20', sidebar: '#262628', fill: '#3A3A3C', sel: '#0B6A76', selText: '#FFFFFF', edge: '#000000', sep: '#3A3A3C', text: '#F5F5F7', sec: '#AEAEB2', ok: '#30D158', warn: '#FFB340', accent: '#40C8E0', accentText: '#5AD4EA', bar: '#2A2A2C', btn: '#3A3A3C', btnEdge: '#4A4A4E', tabBg: '#232325', termBg: '#0E1116', termText: '#E6EDF3', tg: '#7EE787', tb: '#79C0FF', tc: '#8B949E' })
+    ];
+    return { themes: themes };
+  }
+}
+</script>
+</body>
+</html>

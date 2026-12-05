@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Ansible Warp foundations</title>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</head>
+<body>
+<div style="width: 1440px; box-sizing: border-box; padding: 72px 80px; background: #FFFFFF; color: #1D1D1F; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 56px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; border-bottom: 1px solid #D2D2D7; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #007C89">Design spec · v0.1 · iOS 18 / iPadOS 18 / macOS 15</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em">Ansible Warp</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #515154">Native Apple look built on SF Pro, SF Symbols and system materials, with one accent: Warp Teal. Every screen ships in light and dark mode. The terminal and the remote desktop run edge to edge; the app's own UI stays calm around them.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #515154; text-align: right">
+<span>Sources: PRD v0.1 · Architecture spec v0.2</span>
+<span>Implementation: SwiftUI, semantic colors via Asset Catalog</span>
+</div>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Native first</h2><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #515154">System controls, materials and SF Symbols. No custom chrome where Apple has a pattern.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Security you can see</h2><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #515154">Key type, trust state and connection status are always visible, in words as well as color.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Content is the hero</h2><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #515154">Terminal and desktop run edge to edge. Controls collapse into a toolbar or an accessory row.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Calm status</h2><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #515154">Reconnects and transfers report quietly inline. Alerts are reserved for decisions, such as host-key changes.</p></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Color tokens</h2>
+<p style="margin: 0; font-size: 15px; color: #515154; max-width: 900px">Semantic names map to Asset Catalog colors with Any / Dark appearances. Text pairs meet WCAG 4.5:1 on their surfaces. Status always pairs a color with a label and an SF Symbol, never color alone.</p>
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr) 260px 260px; border: 1px solid #D2D2D7; border-radius: 12px; overflow: hidden; font-size: 14px">
+<div style="padding: 12px 16px; background: #F5F5F7; font-weight: 600">Token</div>
+<div style="padding: 12px 16px; background: #F5F5F7; font-weight: 600">Role</div>
+<div style="padding: 12px 16px; background: #F5F5F7; font-weight: 600">Light</div>
+<div style="padding: 12px 16px; background: #F5F5F7; font-weight: 600">Dark</div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">accent</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Warp Teal: tint, links, primary buttons</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #007C89"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#007C89</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #40C8E0"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#40C8E0</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">background</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Grouped screen background</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #F2F2F7"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#F2F2F7</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #000000"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#000000</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">surface</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Cards, rows, sidebar content</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #FFFFFF"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#FFFFFF</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #1C1C1E"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#1C1C1E</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">surfaceRaised</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Toolbars, accessory row, sheets</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #F9F9FB"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#F9F9FB</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #2C2C2E"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#2C2C2E</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">separator</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Hairlines between rows</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #D1D1D6"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#D1D1D6</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #38383A"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#38383A</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">textPrimary</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Primary text</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #1D1D1F"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#1D1D1F</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #F5F5F7"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#F5F5F7</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">textSecondary</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Secondary text (passes 4.5:1)</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #5E5E63"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#5E5E63</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #AEAEB2"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#AEAEB2</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">success</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Connected, verified key</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #1E7B34"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#1E7B34</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #30D158"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#30D158</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">warning</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Reconnecting, legacy algorithms</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #9A5B00"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#9A5B00</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #FFB340"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#FFB340</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">danger</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Host key changed, delete, disconnect</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #C9001A"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#C9001A</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #FF6961"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#FF6961</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">terminalBackground</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Terminal canvas</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #FBFBFD"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#FBFBFD</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #0E1116"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#0E1116</span></div>
+
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">terminalText</div>
+<div style="padding: 10px 16px; border-top: 1px solid #E5E5EA; color: #515154">Terminal foreground</div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #1D1D1F"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#1D1D1F</span></div>
+<div style="padding: 8px 16px; border-top: 1px solid #E5E5EA; display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12); background: #E6EDF3"></span><span style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px">#E6EDF3</span></div>
+
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Type</h2>
+<p style="margin: 0; font-size: 15px; color: #515154">SwiftUI text styles only, so Dynamic Type scales everything outside the terminal. iOS sizes shown; macOS uses the same styles at its own defaults (Body 13).</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #E5E5EA">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 34px; font-weight: 700">Large Title</span><span style="font-size: 13px; color: #515154">.largeTitle · 34/41 Bold · screen titles</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 22px; font-weight: 700">Title 2</span><span style="font-size: 13px; color: #515154">.title2 · 22/28 Bold · sheets</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 17px; font-weight: 600">Headline</span><span style="font-size: 13px; color: #515154">.headline · 17/22 Semibold · host names</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 17px">Body</span><span style="font-size: 13px; color: #515154">.body · 17/22 · default</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 15px">Subheadline</span><span style="font-size: 13px; color: #515154">.subheadline · 15/20 · host detail</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 13px">Footnote</span><span style="font-size: 13px; color: #515154">.footnote · 13/18 · metadata</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #E5E5EA"><span style="font-size: 14px; font-family: ui-monospace, 'SF Mono', Menlo, monospace">user@prod-bastion:~$</span><span style="font-size: 13px; color: #515154">SF Mono 13 (Mac) / 12 (iPhone) · terminal, fingerprints</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Spacing, shape, icons</h2>
+<div style="display: flex; align-items: flex-end; gap: 16px; padding: 8px 0">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 4px; height: 4px; background: #007C89"></span><span style="font-size: 12px; color: #515154">4</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: #007C89"></span><span style="font-size: 12px; color: #515154">8</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: #007C89"></span><span style="font-size: 12px; color: #515154">12</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 16px; height: 16px; background: #007C89"></span><span style="font-size: 12px; color: #515154">16</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 20px; height: 20px; background: #007C89"></span><span style="font-size: 12px; color: #515154">20</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 24px; height: 24px; background: #007C89"></span><span style="font-size: 12px; color: #515154">24</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 32px; height: 32px; background: #007C89"></span><span style="font-size: 12px; color: #515154">32</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #515154">4-pt grid. Corner radii: 10 (cards and list insets on iPhone), 8 (Mac panels), 6 (Mac controls), continuous corners. Touch targets ≥ 44 pt; Mac hit areas ≥ 24 pt.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">Host</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">server.rack</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">Terminal</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">terminal</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">Files</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">folder</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">Desktop</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">display</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">Secure key</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">key.viewfinder</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">Trusted host</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">checkmark.shield</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">Key changed</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">exclamationmark.shield</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 12px; border: 1px solid #E5E5EA; border-radius: 10px"><span style="font-size: 14px; font-weight: 600">Transfers</span><span style="font-size: 12px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: #515154; overflow-wrap: anywhere">arrow.up.arrow.down</span></div>
+
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Components</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px; background: #F2F2F7; border: 1px solid #D1D1D6">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5E5E63">Light</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: #007C89; color: #FFFFFF">Connect</button>
+<button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: #DDF0F2; color: #006672">Browse files</button>
+<button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: #FBE3E5; color: #C9001A">Disconnect</button>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; background: #E5E5EA; color: #1D1D1F">SSH</span><span style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; background: #E5E5EA; color: #1D1D1F">SFTP</span><span style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; background: #E5E5EA; color: #1D1D1F">VNC</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: #FFFFFF; color: #1D1D1F; border: 1px solid #D1D1D6"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1E7B34"></span>Connected</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: #FFFFFF; color: #1D1D1F; border: 1px solid #D1D1D6"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9A5B00"></span>Reconnecting…</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: #FFFFFF; color: #5E5E63; border: 1px solid #D1D1D6"><span style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #5E5E63"></span>Offline</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #FFFFFF">
+<span style="width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #007C89"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 17px; font-weight: 600; color: #1D1D1F">prod-bastion</span><span style="font-size: 13px; color: #5E5E63">ops@10.0.4.12 · via jump host</span></span>
+<span style="padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #DFF3E4; color: #16632A">Secure Enclave</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #FFFFFF">
+<span style="display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 17px; font-weight: 600; color: #1D1D1F">backup-2026-12.tar.zst</span><span style="display: block; height: 6px; border-radius: 3px; background: #E5E5EA"><span style="display: block; width: 60%; height: 6px; border-radius: 3px; background: #007C89"></span></span><span style="font-size: 13px; color: #5E5E63">1.9 of 3.2 GB · 48 MB/s · about 30 s left</span></span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px; background: #000000; border: 1px solid #38383A">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #AEAEB2">Dark</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: #40C8E0; color: #00262D">Connect</button>
+<button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: #0F3439; color: #5AD4EA">Browse files</button>
+<button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: 600 16px -apple-system, BlinkMacSystemFont, sans-serif; background: #3B1416; color: #FF6961">Disconnect</button>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; background: #3A3A3C; color: #F5F5F7">SSH</span><span style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; background: #3A3A3C; color: #F5F5F7">SFTP</span><span style="padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; background: #3A3A3C; color: #F5F5F7">VNC</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: #1C1C1E; color: #F5F5F7; border: 1px solid #38383A"><span style="width: 8px; height: 8px; border-radius: 50%; background: #30D158"></span>Connected</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: #1C1C1E; color: #F5F5F7; border: 1px solid #38383A"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFB340"></span>Reconnecting…</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; background: #1C1C1E; color: #AEAEB2; border: 1px solid #38383A"><span style="width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #AEAEB2"></span>Offline</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #1C1C1E">
+<span style="width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #0B6A76"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 17px; font-weight: 600; color: #F5F5F7">prod-bastion</span><span style="font-size: 13px; color: #AEAEB2">ops@10.0.4.12 · via jump host</span></span>
+<span style="padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #123A1E; color: #5BE37C">Secure Enclave</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; background: #1C1C1E">
+<span style="display: flex; flex-direction: column; gap: 6px; flex: 1"><span style="font-size: 17px; font-weight: 600; color: #F5F5F7">backup-2026-12.tar.zst</span><span style="display: block; height: 6px; border-radius: 3px; background: #3A3A3C"><span style="display: block; width: 60%; height: 6px; border-radius: 3px; background: #40C8E0"></span></span><span style="font-size: 13px; color: #AEAEB2">1.9 of 3.2 GB · 48 MB/s · about 30 s left</span></span>
+</div>
+</div>
+
+</div>
+</section>
+
+</div>
+</body>
+</html>

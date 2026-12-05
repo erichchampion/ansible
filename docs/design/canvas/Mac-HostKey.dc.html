@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mac host key changed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</helmet>
+<div style="width: 2544px; height: 940px; box-sizing: border-box; padding: 36px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">Host key changed: the connection is blocked, with no "connect anyway"</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD S-4, C-5 · Architecture §6.2.4 · window-modal sheet</p>
+</div>
+<div style="display: flex; gap: 48px">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 10px; width: 1200px">
+<div style="{{t.window}}">
+<div style="{{t.toolbar}}">
+<span style="display: flex; align-items: center; gap: 14px"><span style="display: flex; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span></span><span style="{{t.tbTitle}}">prod-bastion</span></span>
+<span style="{{t.pill}}"><span style="{{t.dotOff}}"></span>Not connected</span>
+</div>
+<div style="{{t.backdrop}}">
+<div style="{{t.sheet}}" role="dialog" aria-label="Host key changed">
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<span style="{{t.dangerTile}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path><path d="M12 8v5M12 16h.01"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="{{t.title}}">The host key for prod-bastion has changed</h2>
+<p style="{{t.body}}">Ansible Warp stopped the connection. This can happen after a server is rebuilt, but it is also what an attacker intercepting the connection looks like. Confirm the new fingerprint with the server's administrator before you replace the saved key.</p>
+</div>
+</div>
+<div style="{{t.table}}">
+<div style="{{t.tHead}}"><span style="width: 130px"></span><span style="width: 90px">Type</span><span style="flex: 1">SHA-256 fingerprint</span><span style="width: 130px">Seen</span></div>
+<div style="{{t.tRow}}"><span style="{{t.tLabel}}">Saved key</span><span style="width: 90px">ED25519</span><span style="{{t.fp}}">k3Vq 8Tz1 Yp0c Qe7L wN2s hR5m xA9u dF4g Jb6o Ci0v</span><span style="width: 130px">First seen Nov 2</span></div>
+<div style="{{t.tRowLast}}"><span style="{{t.tLabelNew}}">Presented now</span><span style="width: 90px">ED25519</span><span style="{{t.fp}}">Zr7P m1Qw 0sKd Lx4E vT8n Hb2Y cU6j Ae9f Go3i Rk5t</span><span style="width: 130px">Today 08:21</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button type="button" style="{{t.link}}">Copy Both Fingerprints</button>
+<span style="display: flex; gap: 8px">
+<button type="button" style="{{t.secondary}}">Replace Saved Key…</button>
+<button type="button" style="{{t.primary}}">Disconnect</button>
+</span>
+</div>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #515154">{{t.name}} · Disconnect is the default button. "Replace Saved Key…" opens a second confirmation where the user types the host name. A key change arriving through iCloud sync shows this same sheet on each device.</p>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2544,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mono = "ui-monospace, 'SF Mono', Menlo, monospace";
+    var mk = function (name, c) {
+      var row = 'display: flex; gap: 12px; align-items: center; padding: 10px 14px; font-size: 13px; color: ' + c.text + '; ';
+      return {
+        name: name,
+        window: 'height: 760px; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 0.5px ' + c.edge + ', 0 22px 50px rgba(0,0,0,0.28); background: ' + c.termBg,
+        toolbar: 'display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 14px 0 16px; border-bottom: 0.5px solid ' + c.sep + '; background: ' + c.bar,
+        tbTitle: 'font-size: 15px; font-weight: 700; color: ' + c.text,
+        pill: 'display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; border: 0.5px solid ' + c.sep + '; color: ' + c.sec,
+        dotOff: 'width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid ' + c.sec,
+        backdrop: 'flex: 1; display: flex; justify-content: center; align-items: flex-start; background: ' + c.scrim,
+        sheet: 'width: 760px; display: flex; flex-direction: column; gap: 20px; padding: 24px; border-radius: 0 0 12px 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.3); background: ' + c.sheet,
+        dangerTile: 'width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: ' + c.dangerTint + '; color: ' + c.danger,
+        title: 'margin: 0; font-size: 17px; font-weight: 700; color: ' + c.text,
+        body: 'margin: 0; font-size: 13px; line-height: 19px; color: ' + c.sec,
+        table: 'border-radius: 8px; overflow: hidden; border: 0.5px solid ' + c.sep + '; background: ' + c.surface,
+        tHead: 'display: flex; gap: 12px; padding: 8px 14px; font-size: 11px; font-weight: 600; border-bottom: 0.5px solid ' + c.sep + '; color: ' + c.sec,
+        tRow: row + 'border-bottom: 0.5px solid ' + c.sep,
+        tRowLast: row,
+        tLabel: 'width: 130px; font-weight: 600',
+        tLabelNew: 'width: 130px; font-weight: 600; color: ' + c.danger,
+        fp: 'flex: 1; font-family: ' + mono + '; font-size: 12px',
+        link: 'height: 28px; padding: 0; border: 0; background: transparent; font-size: 13px; color: ' + c.accentText,
+        secondary: 'height: 28px; padding: 0 14px; border-radius: 6px; font-size: 13px; border: 0.5px solid ' + c.btnEdge + '; background: ' + c.btn + '; color: ' + c.danger,
+        primary: 'height: 28px; padding: 0 16px; border: 0; border-radius: 6px; font-size: 13px; font-weight: 600; background: ' + c.accent + '; color: ' + c.onAccent
+      };
+    };
+    var themes = [
+      mk('Light', { termBg: '#FBFBFD', scrim: 'rgba(0,0,0,0.12)', sheet: '#F6F6F8', surface: '#FFFFFF', bar: '#F6F6F8', edge: '#B8B8BD', sep: '#D1D1D6', text: '#1D1D1F', sec: '#5E5E63', danger: '#C9001A', dangerTint: '#FBE3E5', accent: '#007C89', accentText: '#006672', onAccent: '#FFFFFF', btn: '#FFFFFF', btnEdge: '#C6C6C8' }),
+      mk('Dark', { termBg: '#0E1116', scrim: 'rgba(0,0,0,0.35)', sheet: '#2A2A2C', surface: '#1E1E20', bar: '#2A2A2C', edge: '#000000', sep: '#3A3A3C', text: '#F5F5F7', sec: '#AEAEB2', danger: '#FF6961', dangerTint: '#3B1416', accent: '#40C8E0', accentText: '#5AD4EA', onAccent: '#00262D', btn: '#4A4A4E', btnEdge: '#5A5A5E' })
+    ];
+    return { themes: themes };
+  }
+}
+</script>
+</body>
+</html>
