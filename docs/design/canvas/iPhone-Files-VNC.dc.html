@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iPhone SFTP and VNC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</helmet>
+<div style="width: 1776px; height: 1100px; box-sizing: border-box; padding: 40px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">SFTP browser with transfer tray → VNC remote desktop</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD F-1–F-6, F-9, V-1–V-6 · iOS 18 · 390 × 844 pt</p>
+</div>
+<div style="display: flex; gap: 40px">
+
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="{{t.phone}}">
+<div style="height: 54px; {{t.barBg}}"></div>
+<div style="{{t.nav}}">
+<a href="iPhone-Hosts-Terminal.dc.html" style="{{t.back}}"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"></path></svg>Hosts</a>
+<span style="{{t.navTitle}}">nas.home.arpa</span>
+<button type="button" aria-label="Upload" style="{{t.iconBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg></button>
+</div>
+<div style="{{t.segWrap}}"><span style="{{t.seg}}">Terminal</span><span style="{{t.segOn}}">Files</span><span style="{{t.seg}}">Desktop</span></div>
+<p style="{{t.crumbs}}">/ srv / <strong style="{{t.crumbOn}}">media</strong></p>
+<div style="{{t.group}}">
+<sc-for list="{{t.files}}" as="f" hint-placeholder-count="6">
+<div style="{{f.row}}">
+<span style="{{f.icon}}"><sc-if value="{{f.isDir}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 015.5 4h3.6l2 2h7.4A2.5 2.5 0 0121 8.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"></path></svg></sc-if><sc-if value="{{f.isFile}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path></svg></sc-if></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="{{t.rowTitle}}">{{f.name}}</span><span style="{{t.rowSub}}">{{f.meta}}</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="{{t.chev}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="{{t.tray}}">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="{{t.trayTitle}}">Transfers · 2 active</span><span style="{{t.trayLink}}">Show all</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between"><span style="{{t.tName}}">↑ holiday-2026.mov</span><span style="{{t.tMeta}}">62%</span></div><span style="{{t.track}}"><span style="{{t.fill62}}"></span></span><span style="{{t.tMeta}}">1.9 of 3.1 GB · 41 MB/s · about 30 s left</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between"><span style="{{t.tName}}">↓ scans.zip</span><span style="{{t.tWarn}}">Paused · resumes on Wi-Fi</span></div><span style="{{t.track}}"><span style="{{t.fill30}}"></span></span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">{{t.name}} · Files. One host, three views in a segmented control. The transfer tray stays docked while browsing. Paused transfers say why and when they resume.</p>
+</div>
+</sc-for>
+
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="{{t.phoneVnc}}">
+<div style="height: 54px"></div>
+<div style="{{t.capsule}}">
+<button type="button" style="{{t.capDone}}">Done</button>
+<span style="{{t.capTitle}}">mom-imac.local</span>
+<button type="button" aria-label="Show keyboard" style="{{t.capBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg></button>
+<button type="button" aria-label="More controls" style="{{t.capBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+<div style="flex: 1; position: relative; margin-top: 10px; background: #2E4A5A; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 18px; background: rgba(245,245,247,0.85)"></div>
+<div style="position: absolute; left: 24px; top: 60px; width: 250px; height: 180px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.35)">
+<div style="height: 22px; border-radius: 8px 8px 0 0; background: #ECECEE; display: flex; align-items: center; gap: 5px; padding-left: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5F57"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #28C840"></span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span style="height: 8px; width: 70%; border-radius: 4px; background: #D1D1D6"></span><span style="height: 8px; width: 90%; border-radius: 4px; background: #E5E5EA"></span><span style="height: 8px; width: 60%; border-radius: 4px; background: #E5E5EA"></span></div>
+</div>
+<div style="position: absolute; left: 150px; top: 300px; width: 200px; height: 140px; border-radius: 8px; background: #F5F5F7; box-shadow: 0 8px 24px rgba(0,0,0,0.35)"></div>
+<svg style="position: absolute; left: 196px; top: 168px" width="18" height="24" viewBox="0 0 18 24" aria-hidden="true"><path d="M2 2v18l5-5 3.5 7 3-1.5-3.5-7H17z" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+<div style="position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #FFFFFF; font-size: 12px">Zoom 150% · 60 fps</div>
+<div style="position: absolute; left: 50%; bottom: 52px; height: 6px; width: 120px; margin-left: -60px; border-radius: 3px; background: rgba(255,255,255,0.4)"></div>
+</div>
+<div style="{{t.modeBar}}">
+<span style="{{t.modeOn}}">Trackpad</span><span style="{{t.mode}}">Direct touch</span>
+<span style="flex: 1"></span>
+<span style="{{t.clip}}">Clipboard sync on</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">{{t.name}} · VNC. The remote desktop is never tinted; only the controls follow the appearance. A floating capsule hides after 3 s, and a top-edge swipe brings it back.</p>
+</div>
+</sc-for>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1776,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mk = function (name, c) {
+      var file = function (n, meta, dir, last) {
+        return { name: n, meta: meta, isDir: dir, isFile: !dir,
+          icon: 'width: 30px; display: flex; justify-content: center; color: ' + (dir ? c.accent : c.sec),
+          row: 'display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; ' + (last ? '' : 'border-bottom: 0.5px solid ' + c.sep) };
+      };
+      var bar = 'display: block; height: 4px; border-radius: 2px; background: ';
+      return {
+        name: name,
+        phone: 'width: 390px; height: 844px; box-sizing: border-box; border-radius: 52px; overflow: hidden; display: flex; flex-direction: column; border: 10px solid #1D1D1F; background: ' + c.bg,
+        phoneVnc: 'width: 390px; height: 844px; box-sizing: border-box; border-radius: 52px; overflow: hidden; display: flex; flex-direction: column; border: 10px solid #1D1D1F; background: ' + c.bar,
+        barBg: 'background: ' + c.bar,
+        nav: 'display: flex; align-items: center; justify-content: space-between; padding: 0 4px 6px; background: ' + c.bar,
+        back: 'display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; text-decoration: none; font-size: 17px; color: ' + c.accent,
+        navTitle: 'font-size: 17px; font-weight: 600; color: ' + c.text,
+        iconBtn: 'width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: ' + c.accent,
+        segWrap: 'display: flex; margin: 0 16px 0; padding: 2px; border-radius: 9px; background: ' + c.fill,
+        seg: 'flex: 1; text-align: center; padding: 6px 0; font-size: 13px; font-weight: 500; color: ' + c.text,
+        segOn: 'flex: 1; text-align: center; padding: 6px 0; border-radius: 7px; font-size: 13px; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.15); background: ' + c.segOn + '; color: ' + c.text,
+        crumbs: 'margin: 14px 32px 6px; font-size: 13px; color: ' + c.sec,
+        crumbOn: 'font-weight: 600; color: ' + c.text,
+        group: 'margin: 0 16px; border-radius: 10px; overflow: hidden; background: ' + c.surface,
+        rowTitle: 'font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ' + c.text,
+        rowSub: 'font-size: 12px; color: ' + c.sec,
+        chev: c.chev,
+        files: [
+          file('Movies', '214 items · Dec 3', true, false),
+          file('Music', '1,208 items · Nov 28', true, false),
+          file('Photos', '9,412 items · Dec 4', true, false),
+          file('backup-2026-12.tar.zst', '3.2 GB · rw-r--r-- · Dec 1', false, false),
+          file('notes.md', '4 KB · rw-r--r-- · Dec 4', false, true)
+        ],
+        tray: 'display: flex; flex-direction: column; gap: 12px; margin: 0 8px 26px; padding: 14px 16px; border-radius: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.12); background: ' + c.raised,
+        trayTitle: 'font-size: 15px; font-weight: 600; color: ' + c.text,
+        trayLink: 'font-size: 15px; color: ' + c.accent,
+        tName: 'font-size: 14px; color: ' + c.text,
+        tMeta: 'font-size: 12px; color: ' + c.sec,
+        tWarn: 'font-size: 12px; font-weight: 600; color: ' + c.warn,
+        track: 'display: block; height: 4px; border-radius: 2px; background: ' + c.fill,
+        fill62: bar + c.accent + '; width: 62%',
+        fill30: bar + c.sec + '; width: 30%',
+        capsule: 'display: flex; align-items: center; gap: 4px; margin: 0 12px; padding: 4px 6px 4px 4px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); background: ' + c.raised,
+        capDone: 'min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; background: ' + c.accent + '; color: ' + c.onAccent,
+        capTitle: 'flex: 1; text-align: center; font-size: 15px; font-weight: 600; color: ' + c.text,
+        capBtn: 'width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; color: ' + c.accent,
+        modeBar: 'display: flex; align-items: center; gap: 8px; padding: 10px 14px 30px; background: ' + c.bar,
+        modeOn: 'padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; background: ' + c.tint + '; color: ' + c.accentText,
+        mode: 'padding: 8px 12px; border-radius: 8px; font-size: 13px; color: ' + c.sec,
+        clip: 'font-size: 12px; color: ' + c.sec
+      };
+    };
+    var themes = [
+      mk('Light', { bg: '#F2F2F7', surface: '#FFFFFF', raised: '#FFFFFF', fill: '#E3E3E8', segOn: '#FFFFFF', sep: '#C6C6C8', text: '#1D1D1F', sec: '#5E5E63', chev: '#AEAEB2', accent: '#007C89', accentText: '#006672', onAccent: '#FFFFFF', tint: '#DDF0F2', warn: '#9A5B00', bar: '#F9F9FB' }),
+      mk('Dark', { bg: '#000000', surface: '#1C1C1E', raised: '#2C2C2E', fill: '#2C2C2E', segOn: '#636366', sep: '#38383A', text: '#F5F5F7', sec: '#AEAEB2', chev: '#636366', accent: '#40C8E0', accentText: '#5AD4EA', onAccent: '#00262D', tint: '#0F3439', warn: '#FFB340', bar: '#161618' })
+    ];
+    return { themes: themes };
+  }
+}
+</script>
+</body>
+</html>

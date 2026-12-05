@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iPhone hosts and terminal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</helmet>
+<div style="width: 1776px; height: 1100px; box-sizing: border-box; padding: 40px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">Hosts list → SSH terminal</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD H-1–H-6, S-1, S-7, S-9 · iOS 18 · 390 × 844 pt</p>
+</div>
+<div style="display: flex; gap: 40px">
+
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="{{t.phone}}">
+<div style="height: 54px"></div>
+<div style="display: flex; justify-content: flex-end; gap: 4px; padding: 0 12px">
+<button type="button" aria-label="Edit hosts" style="{{t.navBtn}}">Edit</button>
+<button type="button" aria-label="Add host" style="{{t.iconBtn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<div style="padding: 0 16px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="{{t.largeTitle}}">Hosts</h2>
+<label style="{{t.search}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" placeholder="Search or user@host:port" aria-label="Search or quick connect" style="{{t.searchInput}}"></label>
+</div>
+<p style="{{t.section}}">Favorites</p>
+<div style="{{t.group}}">
+<sc-for list="{{t.favs}}" as="h" hint-placeholder-count="3">
+<div style="{{h.rowStyle}}">
+<span style="{{h.tile}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect></svg></span>
+<span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0"><span style="{{t.rowTitle}}">{{h.name}}</span><span style="{{t.rowSub}}">{{h.sub}}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="{{h.statusStyle}}">{{h.status}}</span><span style="{{t.protos}}">{{h.protos}}</span></span>
+</div>
+</sc-for>
+</div>
+<p style="{{t.section}}">Production</p>
+<div style="{{t.group}}">
+<sc-for list="{{t.prod}}" as="h" hint-placeholder-count="2">
+<div style="{{h.rowStyle}}">
+<span style="{{h.tile}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect></svg></span>
+<span style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0"><span style="{{t.rowTitle}}">{{h.name}}</span><span style="{{t.rowSub}}">{{h.sub}}</span></span>
+<span style="{{t.protos}}">{{h.protos}}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<nav style="{{t.tabBar}}" aria-label="Tabs">
+<span style="{{t.tabOn}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect></svg>Hosts</span>
+<span style="{{t.tab}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9l3 3-3 3M12 15h5"></path></svg>Sessions · 2</span>
+<span style="{{t.tab}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3"></path></svg>Keys</span>
+<span style="{{t.tab}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Settings</span>
+</nav>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">{{t.name}} · Hosts. Search doubles as quick connect. Status pill pairs a dot with words. Protocol tags show what each host offers.</p>
+</div>
+</sc-for>
+
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="{{t.phone}}">
+<div style="height: 54px; {{t.termBarBg}}"></div>
+<div style="{{t.termNav}}">
+<a href="iPhone-Hosts-Terminal.dc.html" style="{{t.back}}"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"></path></svg>Hosts</a>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 1px"><span style="{{t.navTitle}}">prod-bastion</span><span style="{{t.navSub}}"><span style="{{t.dotOk}}"></span>Connected · tmux main</span></span>
+<span style="display: flex; gap: 2px">
+<button type="button" aria-label="Browse files here" style="{{t.iconBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg></button>
+<button type="button" aria-label="Session options" style="{{t.iconBtn}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</span>
+</div>
+<pre style="{{t.term}}"><span style="{{t.tPrompt}}">ops@prod-bastion</span>:<span style="{{t.tPath}}">~</span>$ systemctl status api
+<span style="{{t.tOk}}">●</span> api.service - API server
+     Loaded: loaded (/etc/systemd/system/api.service)
+     Active: <span style="{{t.tOk}}">active (running)</span> since Fri 21:14 UTC
+<span style="{{t.tPrompt}}">ops@prod-bastion</span>:<span style="{{t.tPath}}">~</span>$ df -h /var
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3  200G  121G   79G  61% /var
+<span style="{{t.reconnect}}">── Reconnected 09:41 · remote state may have changed ──</span>
+<span style="{{t.tPrompt}}">ops@prod-bastion</span>:<span style="{{t.tPath}}">~</span>$ tail -f /var/log/api/access.log
+10.0.7.21 GET /healthz 200 2ms
+10.0.7.22 GET /v1/status 200 14ms
+10.0.7.21 GET /healthz 200 1ms
+<span style="{{t.cursor}}"> </span></pre>
+<div style="{{t.accessory}}">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="8">
+<button type="button" aria-label="{{k.label}}" style="{{t.key}}">{{k.cap}}</button>
+</sc-for>
+</div>
+<div style="{{t.kbHint}}">System keyboard sits below the accessory row</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">{{t.name}} · Terminal. Edge-to-edge SF Mono 12. A reconnect leaves an inline marker, not an alert. Accessory row: Esc, Ctrl, Alt, Tab, arrows, snippets.</p>
+</div>
+</sc-for>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1776,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mono = "ui-monospace, 'SF Mono', Menlo, monospace";
+    var mk = function (name, c) {
+      var tile = function (bg) { return 'width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex: none; background: ' + bg; };
+      var row = function (last) { return 'display: flex; align-items: center; gap: 12px; padding: 10px 16px; min-height: 44px; ' + (last ? '' : 'border-bottom: 0.5px solid ' + c.sep); };
+      var status = function (s) {
+        var col = s === 'Connected' ? c.ok : (s === 'Reconnecting…' ? c.warn : c.sec);
+        return 'font-size: 12px; font-weight: 600; color: ' + col;
+      };
+      var host = function (n, sub, protos, st, bg, last) { return { name: n, sub: sub, protos: protos, status: st, statusStyle: status(st), tile: tile(bg), rowStyle: row(last) }; };
+      return {
+        name: name,
+        phone: 'width: 390px; height: 844px; box-sizing: border-box; border-radius: 52px; overflow: hidden; display: flex; flex-direction: column; border: 10px solid #1D1D1F; background: ' + c.bg,
+        navBtn: 'min-height: 44px; padding: 0 10px; border: 0; background: transparent; font-size: 17px; color: ' + c.accent,
+        iconBtn: 'width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: ' + c.accent,
+        largeTitle: 'margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; color: ' + c.text,
+        search: 'display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 10px; background: ' + c.fill + '; color: ' + c.sec,
+        searchInput: 'flex: 1; border: 0; background: transparent; font-size: 17px; outline: none; color: ' + c.text,
+        section: 'margin: 22px 32px 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; color: ' + c.sec,
+        group: 'margin: 0 16px; border-radius: 10px; overflow: hidden; background: ' + c.surface,
+        rowTitle: 'font-size: 17px; font-weight: 600; color: ' + c.text,
+        rowSub: 'font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ' + c.sec,
+        protos: 'font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: ' + c.sec,
+        tabBar: 'display: flex; justify-content: space-around; padding: 8px 0 30px; border-top: 0.5px solid ' + c.sep + '; background: ' + c.bar,
+        tabOn: 'display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; color: ' + c.accent,
+        tab: 'display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 500; color: ' + c.sec,
+        favs: [
+          host('prod-bastion', 'ops@10.0.4.12 · Secure Enclave key', 'SSH · SFTP', 'Connected', c.accentTile, false),
+          host('nas.home.arpa', 'erich@192.168.1.20', 'SSH · SFTP · VNC', 'Reconnecting…', '#6E5BD0', false),
+          host('mom-imac.local', 'Screen Sharing · ARD login', 'VNC', 'Offline', '#C2571A', true)
+        ],
+        prod: [
+          host('api-1', 'via prod-bastion', 'SSH', '', '#3A6FD8', false),
+          host('db-primary', 'via prod-bastion · legacy algorithms on', 'SSH · SFTP', '', '#3A6FD8', true)
+        ],
+        termBarBg: 'background: ' + c.bar,
+        termNav: 'display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; border-bottom: 0.5px solid ' + c.sep + '; background: ' + c.bar,
+        back: 'display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; text-decoration: none; font-size: 17px; color: ' + c.accent,
+        navTitle: 'font-size: 17px; font-weight: 600; color: ' + c.text,
+        navSub: 'display: flex; align-items: center; gap: 5px; font-size: 12px; color: ' + c.sec,
+        dotOk: 'width: 7px; height: 7px; border-radius: 50%; background: ' + c.ok,
+        term: 'flex: 1; margin: 0; padding: 10px 10px; overflow: hidden; font-family: ' + mono + '; font-size: 12px; line-height: 17px; white-space: pre-wrap; word-break: break-all; background: ' + c.termBg + '; color: ' + c.termText,
+        tPrompt: 'color: ' + c.tGreen + '; font-weight: 600',
+        tPath: 'color: ' + c.tBlue,
+        tOk: 'color: ' + c.tGreen,
+        reconnect: 'display: block; margin: 4px 0; text-align: center; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 600; color: ' + c.warnText,
+        cursor: 'display: inline-block; width: 7px; height: 15px; vertical-align: text-bottom; background: ' + c.accent,
+        accessory: 'display: flex; gap: 5px; padding: 6px 6px; border-top: 0.5px solid ' + c.sep + '; background: ' + c.bar,
+        key: 'flex: 1; min-width: 0; height: 44px; border: 0; border-radius: 7px; font-size: 13px; font-weight: 600; background: ' + c.keyBg + '; color: ' + c.text + '; box-shadow: 0 1px 0 ' + c.keyShadow,
+        kbHint: 'height: 96px; display: flex; align-items: center; justify-content: center; font-size: 12px; background: ' + c.kb + '; color: ' + c.sec
+      };
+    };
+    var themes = [
+      mk('Light', { bg: '#F2F2F7', surface: '#FFFFFF', fill: '#E3E3E8', sep: '#C6C6C8', text: '#1D1D1F', sec: '#5E5E63', accent: '#007C89', accentTile: '#007C89', ok: '#1E7B34', warn: '#9A5B00', warnText: '#9A5B00', bar: '#F9F9FB', termBg: '#FBFBFD', termText: '#1D1D1F', tGreen: '#1E7B34', tBlue: '#0B5FD3', keyBg: '#FFFFFF', keyShadow: '#B5B5BA', kb: '#D1D3D9' }),
+      mk('Dark', { bg: '#000000', surface: '#1C1C1E', fill: '#2C2C2E', sep: '#38383A', text: '#F5F5F7', sec: '#AEAEB2', accent: '#40C8E0', accentTile: '#0B6A76', ok: '#30D158', warn: '#FFB340', warnText: '#FFB340', bar: '#161618', termBg: '#0E1116', termText: '#E6EDF3', tGreen: '#7EE787', tBlue: '#79C0FF', keyBg: '#4A4A4E', keyShadow: '#111111', kb: '#2B2B2E' })
+    ];
+    var keys = [
+      { cap: 'esc', label: 'Escape' }, { cap: 'ctrl', label: 'Control' }, { cap: 'alt', label: 'Alt' }, { cap: 'tab', label: 'Tab' },
+      { cap: '←', label: 'Left arrow' }, { cap: '↑', label: 'Up arrow' }, { cap: '↓', label: 'Down arrow' }, { cap: '→', label: 'Right arrow' }, { cap: '⌘K', label: 'Snippets' }
+    ];
+    return { themes: themes, keys: keys };
+  }
+}
+</script>
+</body>
+</html>

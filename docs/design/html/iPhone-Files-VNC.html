@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1776">
+<title>iPhone SFTP and VNC</title>
+<style>
+body{margin:0}
+a{color:#007C89}a:hover{color:#005A63}
+</style>
+</head>
+<body>
+<div style="width: 1776px; height: 1100px; box-sizing: border-box; padding: 40px 48px; background: #E8E8ED; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; color: #1D1D1F">SFTP browser with transfer tray → VNC remote desktop</h1>
+<p style="margin: 0; font-size: 14px; color: #515154">PRD F-1–F-6, F-9, V-1–V-6 · iOS 18 · 390 × 844 pt</p>
+</div>
+<div style="display: flex; gap: 40px">
+
+
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; border-radius: 52px; overflow: hidden; display: flex; flex-direction: column; border: 10px solid #1D1D1F; background: #F2F2F7">
+<div style="height: 54px; background: #F9F9FB"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px 6px; background: #F9F9FB">
+<a href="iPhone-Hosts-Terminal.dc.html" style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; text-decoration: none; font-size: 17px; color: #007C89"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"></path></svg>Hosts</a>
+<span style="font-size: 17px; font-weight: 600; color: #1D1D1F">nas.home.arpa</span>
+<button type="button" aria-label="Upload" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #007C89"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg></button>
+</div>
+<div style="display: flex; margin: 0 16px 0; padding: 2px; border-radius: 9px; background: #E3E3E8"><span style="flex: 1; text-align: center; padding: 6px 0; font-size: 13px; font-weight: 500; color: #1D1D1F">Terminal</span><span style="flex: 1; text-align: center; padding: 6px 0; border-radius: 7px; font-size: 13px; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.15); background: #FFFFFF; color: #1D1D1F">Files</span><span style="flex: 1; text-align: center; padding: 6px 0; font-size: 13px; font-weight: 500; color: #1D1D1F">Desktop</span></div>
+<p style="margin: 14px 32px 6px; font-size: 13px; color: #5E5E63">/ srv / <strong style="font-weight: 600; color: #1D1D1F">media</strong></p>
+<div style="margin: 0 16px; border-radius: 10px; overflow: hidden; background: #FFFFFF">
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; border-bottom: 0.5px solid #C6C6C8">
+<span style="width: 30px; display: flex; justify-content: center; color: #007C89"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 015.5 4h3.6l2 2h7.4A2.5 2.5 0 0121 8.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1D1D1F">Movies</span><span style="font-size: 12px; color: #5E5E63">214 items · Dec 3</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#AEAEB2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; border-bottom: 0.5px solid #C6C6C8">
+<span style="width: 30px; display: flex; justify-content: center; color: #007C89"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 015.5 4h3.6l2 2h7.4A2.5 2.5 0 0121 8.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1D1D1F">Music</span><span style="font-size: 12px; color: #5E5E63">1,208 items · Nov 28</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#AEAEB2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; border-bottom: 0.5px solid #C6C6C8">
+<span style="width: 30px; display: flex; justify-content: center; color: #007C89"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 015.5 4h3.6l2 2h7.4A2.5 2.5 0 0121 8.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1D1D1F">Photos</span><span style="font-size: 12px; color: #5E5E63">9,412 items · Dec 4</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#AEAEB2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; border-bottom: 0.5px solid #C6C6C8">
+<span style="width: 30px; display: flex; justify-content: center; color: #5E5E63"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1D1D1F">backup-2026-12.tar.zst</span><span style="font-size: 12px; color: #5E5E63">3.2 GB · rw-r--r-- · Dec 1</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#AEAEB2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; ">
+<span style="width: 30px; display: flex; justify-content: center; color: #5E5E63"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1D1D1F">notes.md</span><span style="font-size: 12px; color: #5E5E63">4 KB · rw-r--r-- · Dec 4</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#AEAEB2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin: 0 8px 26px; padding: 14px 16px; border-radius: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.12); background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 600; color: #1D1D1F">Transfers · 2 active</span><span style="font-size: 15px; color: #007C89">Show all</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between"><span style="font-size: 14px; color: #1D1D1F">↑ holiday-2026.mov</span><span style="font-size: 12px; color: #5E5E63">62%</span></div><span style="display: block; height: 4px; border-radius: 2px; background: #E3E3E8"><span style="display: block; height: 4px; border-radius: 2px; background: #007C89; width: 62%"></span></span><span style="font-size: 12px; color: #5E5E63">1.9 of 3.1 GB · 41 MB/s · about 30 s left</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between"><span style="font-size: 14px; color: #1D1D1F">↓ scans.zip</span><span style="font-size: 12px; font-weight: 600; color: #9A5B00">Paused · resumes on Wi-Fi</span></div><span style="display: block; height: 4px; border-radius: 2px; background: #E3E3E8"><span style="display: block; height: 4px; border-radius: 2px; background: #5E5E63; width: 30%"></span></span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">Light · Files. One host, three views in a segmented control. The transfer tray stays docked while browsing. Paused transfers say why and when they resume.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; border-radius: 52px; overflow: hidden; display: flex; flex-direction: column; border: 10px solid #1D1D1F; background: #000000">
+<div style="height: 54px; background: #161618"></div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px 6px; background: #161618">
+<a href="iPhone-Hosts-Terminal.dc.html" style="display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; text-decoration: none; font-size: 17px; color: #40C8E0"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L2 10l8 8"></path></svg>Hosts</a>
+<span style="font-size: 17px; font-weight: 600; color: #F5F5F7">nas.home.arpa</span>
+<button type="button" aria-label="Upload" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #40C8E0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg></button>
+</div>
+<div style="display: flex; margin: 0 16px 0; padding: 2px; border-radius: 9px; background: #2C2C2E"><span style="flex: 1; text-align: center; padding: 6px 0; font-size: 13px; font-weight: 500; color: #F5F5F7">Terminal</span><span style="flex: 1; text-align: center; padding: 6px 0; border-radius: 7px; font-size: 13px; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.15); background: #636366; color: #F5F5F7">Files</span><span style="flex: 1; text-align: center; padding: 6px 0; font-size: 13px; font-weight: 500; color: #F5F5F7">Desktop</span></div>
+<p style="margin: 14px 32px 6px; font-size: 13px; color: #AEAEB2">/ srv / <strong style="font-weight: 600; color: #F5F5F7">media</strong></p>
+<div style="margin: 0 16px; border-radius: 10px; overflow: hidden; background: #1C1C1E">
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; border-bottom: 0.5px solid #38383A">
+<span style="width: 30px; display: flex; justify-content: center; color: #40C8E0"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 015.5 4h3.6l2 2h7.4A2.5 2.5 0 0121 8.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #F5F5F7">Movies</span><span style="font-size: 12px; color: #AEAEB2">214 items · Dec 3</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#636366" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; border-bottom: 0.5px solid #38383A">
+<span style="width: 30px; display: flex; justify-content: center; color: #40C8E0"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 015.5 4h3.6l2 2h7.4A2.5 2.5 0 0121 8.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #F5F5F7">Music</span><span style="font-size: 12px; color: #AEAEB2">1,208 items · Nov 28</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#636366" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; border-bottom: 0.5px solid #38383A">
+<span style="width: 30px; display: flex; justify-content: center; color: #40C8E0"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 015.5 4h3.6l2 2h7.4A2.5 2.5 0 0121 8.5v9a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #F5F5F7">Photos</span><span style="font-size: 12px; color: #AEAEB2">9,412 items · Dec 4</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#636366" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; border-bottom: 0.5px solid #38383A">
+<span style="width: 30px; display: flex; justify-content: center; color: #AEAEB2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #F5F5F7">backup-2026-12.tar.zst</span><span style="font-size: 12px; color: #AEAEB2">3.2 GB · rw-r--r-- · Dec 1</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#636366" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; min-height: 44px; box-sizing: border-box; ">
+<span style="width: 30px; display: flex; justify-content: center; color: #AEAEB2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #F5F5F7">notes.md</span><span style="font-size: 12px; color: #AEAEB2">4 KB · rw-r--r-- · Dec 4</span></span>
+<svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#636366" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l6 6-6 6"></path></svg>
+</div>
+
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin: 0 8px 26px; padding: 14px 16px; border-radius: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.12); background: #2C2C2E">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 600; color: #F5F5F7">Transfers · 2 active</span><span style="font-size: 15px; color: #40C8E0">Show all</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between"><span style="font-size: 14px; color: #F5F5F7">↑ holiday-2026.mov</span><span style="font-size: 12px; color: #AEAEB2">62%</span></div><span style="display: block; height: 4px; border-radius: 2px; background: #2C2C2E"><span style="display: block; height: 4px; border-radius: 2px; background: #40C8E0; width: 62%"></span></span><span style="font-size: 12px; color: #AEAEB2">1.9 of 3.1 GB · 41 MB/s · about 30 s left</span></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between"><span style="font-size: 14px; color: #F5F5F7">↓ scans.zip</span><span style="font-size: 12px; font-weight: 600; color: #FFB340">Paused · resumes on Wi-Fi</span></div><span style="display: block; height: 4px; border-radius: 2px; background: #2C2C2E"><span style="display: block; height: 4px; border-radius: 2px; background: #AEAEB2; width: 30%"></span></span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">Dark · Files. One host, three views in a segmented control. The transfer tray stays docked while browsing. Paused transfers say why and when they resume.</p>
+</div>
+
+
+
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; border-radius: 52px; overflow: hidden; display: flex; flex-direction: column; border: 10px solid #1D1D1F; background: #F9F9FB">
+<div style="height: 54px"></div>
+<div style="display: flex; align-items: center; gap: 4px; margin: 0 12px; padding: 4px 6px 4px 4px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); background: #FFFFFF">
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; background: #007C89; color: #FFFFFF">Done</button>
+<span style="flex: 1; text-align: center; font-size: 15px; font-weight: 600; color: #1D1D1F">mom-imac.local</span>
+<button type="button" aria-label="Show keyboard" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; color: #007C89"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg></button>
+<button type="button" aria-label="More controls" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; color: #007C89"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+<div style="flex: 1; position: relative; margin-top: 10px; background: #2E4A5A; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 18px; background: rgba(245,245,247,0.85)"></div>
+<div style="position: absolute; left: 24px; top: 60px; width: 250px; height: 180px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.35)">
+<div style="height: 22px; border-radius: 8px 8px 0 0; background: #ECECEE; display: flex; align-items: center; gap: 5px; padding-left: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5F57"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #28C840"></span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span style="height: 8px; width: 70%; border-radius: 4px; background: #D1D1D6"></span><span style="height: 8px; width: 90%; border-radius: 4px; background: #E5E5EA"></span><span style="height: 8px; width: 60%; border-radius: 4px; background: #E5E5EA"></span></div>
+</div>
+<div style="position: absolute; left: 150px; top: 300px; width: 200px; height: 140px; border-radius: 8px; background: #F5F5F7; box-shadow: 0 8px 24px rgba(0,0,0,0.35)"></div>
+<svg style="position: absolute; left: 196px; top: 168px" width="18" height="24" viewBox="0 0 18 24" aria-hidden="true"><path d="M2 2v18l5-5 3.5 7 3-1.5-3.5-7H17z" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+<div style="position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #FFFFFF; font-size: 12px">Zoom 150% · 60 fps</div>
+<div style="position: absolute; left: 50%; bottom: 52px; height: 6px; width: 120px; margin-left: -60px; border-radius: 3px; background: rgba(255,255,255,0.4)"></div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px 30px; background: #F9F9FB">
+<span style="padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; background: #DDF0F2; color: #006672">Trackpad</span><span style="padding: 8px 12px; border-radius: 8px; font-size: 13px; color: #5E5E63">Direct touch</span>
+<span style="flex: 1"></span>
+<span style="font-size: 12px; color: #5E5E63">Clipboard sync on</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">Light · VNC. The remote desktop is never tinted; only the controls follow the appearance. A floating capsule hides after 3 s, and a top-edge swipe brings it back.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; width: 390px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; border-radius: 52px; overflow: hidden; display: flex; flex-direction: column; border: 10px solid #1D1D1F; background: #161618">
+<div style="height: 54px"></div>
+<div style="display: flex; align-items: center; gap: 4px; margin: 0 12px; padding: 4px 6px 4px 4px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); background: #2C2C2E">
+<button type="button" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; background: #40C8E0; color: #00262D">Done</button>
+<span style="flex: 1; text-align: center; font-size: 15px; font-weight: 600; color: #F5F5F7">mom-imac.local</span>
+<button type="button" aria-label="Show keyboard" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; color: #40C8E0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg></button>
+<button type="button" aria-label="More controls" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; display: flex; align-items: center; justify-content: center; color: #40C8E0"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+<div style="flex: 1; position: relative; margin-top: 10px; background: #2E4A5A; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 18px; background: rgba(245,245,247,0.85)"></div>
+<div style="position: absolute; left: 24px; top: 60px; width: 250px; height: 180px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(0,0,0,0.35)">
+<div style="height: 22px; border-radius: 8px 8px 0 0; background: #ECECEE; display: flex; align-items: center; gap: 5px; padding-left: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5F57"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #28C840"></span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><span style="height: 8px; width: 70%; border-radius: 4px; background: #D1D1D6"></span><span style="height: 8px; width: 90%; border-radius: 4px; background: #E5E5EA"></span><span style="height: 8px; width: 60%; border-radius: 4px; background: #E5E5EA"></span></div>
+</div>
+<div style="position: absolute; left: 150px; top: 300px; width: 200px; height: 140px; border-radius: 8px; background: #F5F5F7; box-shadow: 0 8px 24px rgba(0,0,0,0.35)"></div>
+<svg style="position: absolute; left: 196px; top: 168px" width="18" height="24" viewBox="0 0 18 24" aria-hidden="true"><path d="M2 2v18l5-5 3.5 7 3-1.5-3.5-7H17z" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+<div style="position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #FFFFFF; font-size: 12px">Zoom 150% · 60 fps</div>
+<div style="position: absolute; left: 50%; bottom: 52px; height: 6px; width: 120px; margin-left: -60px; border-radius: 3px; background: rgba(255,255,255,0.4)"></div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px 30px; background: #161618">
+<span style="padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; background: #0F3439; color: #5AD4EA">Trackpad</span><span style="padding: 8px 12px; border-radius: 8px; font-size: 13px; color: #AEAEB2">Direct touch</span>
+<span style="flex: 1"></span>
+<span style="font-size: 12px; color: #AEAEB2">Clipboard sync on</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #515154">Dark · VNC. The remote desktop is never tinted; only the controls follow the appearance. A floating capsule hides after 3 s, and a top-edge swipe brings it back.</p>
+</div>
+
+
+</div>
+</div>
+</body>
+</html>
