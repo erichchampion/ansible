@@ -13,9 +13,14 @@ Uploading a binary does **not** reserve or check an App Store name. The name is 
 
 Caveat: the name still contains **Ansible**, a Red Hat trademark, and an existing third-party app is named *Ansible Semaphore Client*. Even if the exact string is available in App Store Connect, review may reject the name without authorization. This project prepares the binary; it does not guarantee the name can be used.
 
+## Documentation
+
+- [Product requirements (PRD)](docs/product/ansible-warp-prd.md): users, goals, prioritized requirements and release plan
+- [Architectural specification](docs/architecture/ansible-warp-spec.md): VNC, SSH and SFTP client design for iOS and macOS
+
 ## Requirements
 
-- Xcode 15 or newer (this project was generated and built with Xcode 27)
+- Xcode 16 or newer, for the iOS 18 / macOS 15 SDKs and Swift 6 (this project was generated and built with Xcode 27)
 - XcodeGen: `brew install xcodegen`
 - Python 3 + Pillow, only if you want to regenerate icons: `python3 -m pip install pillow`
 - Apple Developer Program membership for App Store distribution
